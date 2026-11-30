@@ -248,6 +248,15 @@
           page-break-after: auto !important;
         }
 
+        .a4-paper.print-hidden-page {
+          display: none !important;
+        }
+
+        .a4-paper.print-last-page {
+          page-break-after: auto !important;
+          break-after: auto !important;
+        }
+
         .inner-grid {
           border: 1px solid #64748b !important;
           margin: 0 !important;
@@ -1245,41 +1254,74 @@
       class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center opacity-0 transition-opacity duration-300"
     >
       <div
-        class="bg-white rounded-2xl shadow-2xl w-[450px] p-8 text-center transform scale-95 transition-transform duration-300"
+        class="bg-white rounded-2xl shadow-2xl w-[580px] p-8 text-center transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto"
       >
         <div
-          class="w-16 h-16 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-5 border-2 border-amber-100"
+          class="w-14 h-14 bg-emerald-50 text-[#006d4b] rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-emerald-100"
         >
-          <span class="material-symbols-outlined text-4xl">warning</span>
+          <span class="material-symbols-outlined text-3xl">print</span>
         </div>
         <h3 class="text-xl font-bold text-slate-800 mb-3">
-          ตรวจสอบขนาดกระดาษก่อนพิมพ์
+          พิมพ์ป้ายชื่ออาหาร
         </h3>
-        <p
-          class="text-sm text-slate-500 mb-7 leading-relaxed"
+
+        <div id="printDraftWarning" class="hidden mb-3"></div>
+
+        <!-- Page Selection (visible when totalPages > 1) -->
+        <div id="printPageSelectionArea" class="hidden text-left mb-5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <p class="text-xs font-bold text-slate-600 uppercase tracking-wide mb-3 flex items-center justify-between">
+            <span>เลือกหน้าที่ต้องการพิมพ์</span>
+            <span class="text-[#006d4b] font-bold lowercase text-xs">ทั้งหมด <span id="printTotalPagesCount">1</span> หน้า</span>
+          </p>
+          <div class="flex flex-col gap-2.5">
+            <!-- Option 1: Choose single page -->
+            <label class="flex items-center justify-between p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-[#006d4b]/40 transition-colors">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="printPageOption" value="single" checked onchange="updatePrintModalDetails()" class="w-4 h-4 text-[#006d4b] focus:ring-[#006d4b]">
+                <span class="text-slate-700 font-semibold text-xs whitespace-nowrap">เลือกพิมพ์หน้า:</span>
+              </div>
+              <select id="printSinglePageSelect" onchange="onPrintSinglePageChange()" onclick="event.stopPropagation(); document.querySelector('input[name=printPageOption][value=single]').checked = true; updatePrintModalDetails();" class="text-xs font-bold text-slate-700 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#006d4b] cursor-pointer min-w-[260px]">
+              </select>
+            </label>
+
+            <!-- Option 2: All pages -->
+            <label class="flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-[#006d4b]/40 transition-colors">
+              <input type="radio" name="printPageOption" value="all" onchange="updatePrintModalDetails()" class="w-4 h-4 text-[#006d4b] focus:ring-[#006d4b]">
+              <span class="text-slate-700 font-semibold text-xs" id="printOptAllText">ทุกหน้า</span>
+            </label>
+
+            <!-- Option 3: Custom pages -->
+            <label class="flex flex-col gap-2 p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-[#006d4b]/40 transition-colors">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="printPageOption" value="custom" onchange="updatePrintModalDetails(); document.getElementById('printCustomPageInput').focus();" class="w-4 h-4 text-[#006d4b] focus:ring-[#006d4b]">
+                <span class="text-slate-700 font-semibold text-xs">กำหนดหน้าเอง</span>
+              </div>
+              <input type="text" id="printCustomPageInput" placeholder="เช่น 1, 2" oninput="if(document.querySelector('input[name=printPageOption][value=custom]').checked) updatePrintModalDetails();" onclick="document.querySelector('input[name=printPageOption][value=custom]').checked = true; updatePrintModalDetails();" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg outline-none focus:ring-1 focus:ring-[#006d4b]">
+            </label>
+          </div>
+        </div>
+
+        <!-- Info / Warning message -->
+        <div
+          class="text-xs text-slate-600 mb-6 leading-relaxed bg-[#f8fafc] border border-slate-200 p-3.5 rounded-xl text-left"
           id="printWarningMsg"
         >
           <span id="selectedPaperTextModal" class="hidden"></span>
-          กรุณาตั้งค่า <strong>Paper Size</strong> ตอนพิมพ์ให้เป็น
-          <span
-            id="requiredPaperTextModal"
-            class="font-black text-[#006d4b] text-base"
-            >...</span
-          ><br />
-          เพื่อให้สัดส่วนบนกระดาษไม่ผิดเพี้ยน
-        </p>
+          <span id="requiredPaperTextModal" class="hidden"></span>
+        </div>
+
         <div class="flex gap-3 w-full">
           <button type="button"
             onclick="closePrintWarningModal()"
-            class="flex-1 py-3 border border-slate-200 text-slate-600 rounded-xl hover:bg-slate-50 transition-colors"
+            class="flex-1 py-3 border border-slate-200 text-slate-600 font-bold rounded-xl hover:bg-slate-50 transition-colors text-sm"
           >
             ยกเลิก
           </button>
           <button type="button"
             onclick="proceedToPrint()"
-            class="flex-1 py-3 bg-[#006d4b] text-white font-bold rounded-xl hover:bg-[#005a3d] shadow-md transition-colors flex justify-center items-center gap-2"
+            class="flex-1 py-3 bg-[#006d4b] text-white font-bold rounded-xl hover:bg-[#005a3d] shadow-md transition-colors flex justify-center items-center gap-2 text-sm"
           >
-            <span class="material-symbols-outlined text-[20px]">print</span>
+            <span class="material-symbols-outlined text-[18px]">print</span>
             พิมพ์
           </button>
         </div>
@@ -3949,21 +3991,159 @@
 
       function showPrintWarningModal() {
         const modal = document.getElementById("printWarningModal");
-        const warningMsg = document.getElementById("printWarningMsg");
+        const papers = document.querySelectorAll(".a4-paper");
+        const total = papers.length || 1;
 
-        if (isDraftStatus) {
-          warningMsg.innerHTML =
-            `<div class="bg-amber-50 text-amber-600 border border-amber-200 p-3 rounded-lg mb-4 text-xs">⚠️ ไฟล์นี้ยังถูกตั้งสถานะเป็น <strong>Draft</strong> อยู่นะครับ แน่ใจหรือไม่ว่าต้องการพิมพ์?</div>` +
-            ` กรุณาตั้งค่า <strong>Paper Size</strong> ตอนพิมพ์ให้เป็น <span class="font-black text-[#006d4b] text-base">${selectedPaperSize}</span><br /> เพื่อให้สัดส่วนบนกระดาษไม่ผิดเพี้ยน`;
-        } else {
-          warningMsg.innerHTML = `กรุณาตั้งค่า <strong>Paper Size</strong> ตอนพิมพ์ให้เป็น <span class="font-black text-[#006d4b] text-base">${selectedPaperSize}</span><br /> เพื่อให้สัดส่วนบนกระดาษไม่ผิดเพี้ยน`;
+        const draftEl = document.getElementById("printDraftWarning");
+        if (draftEl) {
+          if (isDraftStatus) {
+            draftEl.innerHTML = `<div class="bg-amber-50 text-amber-700 border border-amber-200 p-2.5 rounded-lg text-xs text-left">⚠️ ไฟล์นี้ยังถูกตั้งสถานะเป็น <strong>Draft</strong> อยู่นะครับ แน่ใจหรือไม่ว่าต้องการพิมพ์?</div>`;
+            draftEl.classList.remove("hidden");
+          } else {
+            draftEl.innerHTML = "";
+            draftEl.classList.add("hidden");
+          }
         }
+
+        const selectionArea = document.getElementById("printPageSelectionArea");
+        const totalCountEl = document.getElementById("printTotalPagesCount");
+        const singleSelect = document.getElementById("printSinglePageSelect");
+        const allTextEl = document.getElementById("printOptAllText");
+
+        if (total > 1) {
+          if (selectionArea) selectionArea.classList.remove("hidden");
+          if (totalCountEl) totalCountEl.innerText = total;
+          if (allTextEl) allTextEl.innerText = `ทุกหน้า (ทั้งหมด ${total} หน้า)`;
+
+          if (singleSelect) {
+            singleSelect.innerHTML = "";
+            for (let p = 1; p <= total; p++) {
+              const cfg = pageConfigs[p] || currentTemplateConfig || TEMPLATE_CONFIGS["buffet"];
+              const oriThai = cfg.orientation === "landscape" ? "แนวนอน" : "แนวตั้ง";
+              const opt = document.createElement("option");
+              opt.value = p;
+              opt.innerText = `หน้า ${p} (${oriThai} - ${cfg.name || 'Template'})`;
+              if (p === currentPage) opt.selected = true;
+              singleSelect.appendChild(opt);
+            }
+          }
+
+          const singleRadio = document.querySelector('input[name="printPageOption"][value="single"]');
+          if (singleRadio) singleRadio.checked = true;
+        } else {
+          if (selectionArea) selectionArea.classList.add("hidden");
+        }
+
+        updatePrintModalDetails();
 
         modal.classList.remove("hidden");
         setTimeout(() => {
           modal.classList.remove("opacity-0");
           modal.querySelector("div").classList.remove("scale-95");
         }, 10);
+      }
+
+      function onPrintSinglePageChange() {
+        const singleRadio = document.querySelector('input[name="printPageOption"][value="single"]');
+        if (singleRadio) singleRadio.checked = true;
+        updatePrintModalDetails();
+      }
+
+      function updatePrintModalDetails() {
+        const warningMsg = document.getElementById("printWarningMsg");
+        if (!warningMsg) return;
+
+        const papers = document.querySelectorAll(".a4-paper");
+        const total = papers.length || 1;
+
+        if (total <= 1) {
+          const cfg = pageConfigs[1] || currentTemplateConfig || TEMPLATE_CONFIGS["buffet"];
+          const oriThai = cfg.orientation === "landscape" ? "แนวนอน (Landscape)" : "แนวตั้ง (Portrait)";
+          warningMsg.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 text-slate-700">
+                <span class="material-symbols-outlined text-base text-[#006d4b]">check_circle</span>
+                <span>ขนาดกระดาษที่ต้องตั้งค่า: <strong class="text-[#006d4b] font-bold">${selectedPaperSize}</strong></span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-700">
+                <span class="material-symbols-outlined text-base text-[#006d4b]">screen_rotation</span>
+                <span>การวางแนวตอนสั่งพิมพ์ (Layout): <strong class="text-[#006d4b] font-bold">${oriThai}</strong></span>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const optEl = document.querySelector('input[name="printPageOption"]:checked');
+        const option = optEl ? optEl.value : 'single';
+
+        if (option === 'single') {
+          const singleSelect = document.getElementById("printSinglePageSelect");
+          const selPage = singleSelect ? parseInt(singleSelect.value, 10) : currentPage;
+          const cfg = pageConfigs[selPage] || currentTemplateConfig || TEMPLATE_CONFIGS["buffet"];
+          const oriThai = cfg.orientation === "landscape" ? "แนวนอน (Landscape)" : "แนวตั้ง (Portrait)";
+
+          warningMsg.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 text-slate-700">
+                <span class="material-symbols-outlined text-base text-[#006d4b]">check_circle</span>
+                <span>พิมพ์เฉพาะ <strong>หน้า ${selPage}</strong> (ขนาดกระดาษ <strong class="text-[#006d4b]">${selectedPaperSize}</strong>)</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-700">
+                <span class="material-symbols-outlined text-base text-[#006d4b]">screen_rotation</span>
+                <span>การวางแนวตอนสั่งพิมพ์ (Layout): <strong class="text-[#006d4b] font-bold">${oriThai}</strong></span>
+              </div>
+            </div>
+          `;
+        } else if (option === 'all') {
+          const oris = [];
+          for (let p = 1; p <= total; p++) {
+            const cfg = pageConfigs[p] || currentTemplateConfig || TEMPLATE_CONFIGS["buffet"];
+            oris.push({ page: p, ori: cfg.orientation, name: cfg.name });
+          }
+          const hasLandscape = oris.some(o => o.ori === "landscape");
+          const hasPortrait = oris.some(o => o.ori === "portrait");
+
+          if (hasLandscape && hasPortrait) {
+            const pageOriDetails = oris.map(o => `หน้า ${o.page} (${o.ori === 'landscape' ? 'แนวนอน' : 'แนวตั้ง'})`).join(', ');
+            warningMsg.innerHTML = `
+              <div class="text-amber-700 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
+                <div class="flex items-center gap-1.5 font-bold mb-1 text-amber-800">
+                  <span class="material-symbols-outlined text-base">warning</span>
+                  <span>ตรวจพบแนวกระดาษผสม (${pageOriDetails})</span>
+                </div>
+                <p class="leading-relaxed">เนื่องจากเครื่องพิมพ์ส่วนใหญ่ไม่สามารถสลับแนวตั้งและแนวนอนพร้อมกันในคำสั่งเดียวได้ <strong>แนะนำให้เลือกพิมพ์ทีละหน้า</strong> เพื่อให้ขนาดและสัดส่วนถูกต้อง</p>
+              </div>
+            `;
+          } else {
+            const oriThai = hasLandscape ? "แนวนอน (Landscape)" : "แนวตั้ง (Portrait)";
+            warningMsg.innerHTML = `
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 text-slate-700">
+                  <span class="material-symbols-outlined text-base text-[#006d4b]">check_circle</span>
+                  <span>พิมพ์ทั้งหมด <strong>${total} หน้า</strong> (ขนาดกระดาษ <strong class="text-[#006d4b]">${selectedPaperSize}</strong>)</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-700">
+                  <span class="material-symbols-outlined text-base text-[#006d4b]">screen_rotation</span>
+                  <span>การวางแนวตอนสั่งพิมพ์ (Layout): <strong class="text-[#006d4b] font-bold">${oriThai}</strong></span>
+                </div>
+              </div>
+            `;
+          }
+        } else if (option === 'custom') {
+          warningMsg.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 text-slate-700">
+                <span class="material-symbols-outlined text-base text-[#006d4b]">info</span>
+                <span>กรุณาตรวจสอบการตั้งค่า <strong>Layout (แนวตั้ง/แนวนอน)</strong> ให้ตรงกับหน้าที่เลือกพิมพ์</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-700">
+                <span class="material-symbols-outlined text-base text-[#006d4b]">check_circle</span>
+                <span>ขนาดกระดาษ: <strong class="text-[#006d4b]">${selectedPaperSize}</strong></span>
+              </div>
+            </div>
+          `;
+        }
       }
 
       function closePrintWarningModal() {
@@ -3976,6 +4156,48 @@
       }
 
       async function proceedToPrint() {
+        const papers = document.querySelectorAll(".a4-paper");
+        const total = papers.length || 1;
+        let pagesToPrint = [];
+
+        if (total <= 1) {
+          pagesToPrint = [0];
+        } else {
+          const optEl = document.querySelector('input[name="printPageOption"]:checked');
+          const option = optEl ? optEl.value : 'single';
+
+          if (option === 'single') {
+            const singleSelect = document.getElementById("printSinglePageSelect");
+            const selPage = singleSelect ? parseInt(singleSelect.value, 10) : currentPage;
+            const targetIdx = (!isNaN(selPage) && selPage >= 1 && selPage <= total) ? (selPage - 1) : (currentPage - 1);
+            pagesToPrint.push(targetIdx);
+          } else if (option === 'all') {
+            for (let i = 0; i < total; i++) pagesToPrint.push(i);
+          } else if (option === 'custom') {
+            const inputVal = (document.getElementById("printCustomPageInput")?.value || "").trim();
+            const parts = inputVal.split(",");
+            parts.forEach(part => {
+              part = part.trim();
+              if (part.includes("-")) {
+                const [start, end] = part.split("-").map(n => parseInt(n, 10));
+                if (!isNaN(start) && !isNaN(end)) {
+                  for (let i = start; i <= end; i++) {
+                    if (i >= 1 && i <= total) pagesToPrint.push(i - 1);
+                  }
+                }
+              } else {
+                const num = parseInt(part, 10);
+                if (!isNaN(num) && num >= 1 && num <= total) pagesToPrint.push(num - 1);
+              }
+            });
+            pagesToPrint = [...new Set(pagesToPrint)].sort((a, b) => a - b);
+            if (pagesToPrint.length === 0) {
+              alert("⚠️ กรุณาระบุหน้าที่ต้องการพิมพ์ให้ถูกต้อง เช่น 1, 2");
+              return;
+            }
+          }
+        }
+
         closePrintWarningModal();
 
         try {
@@ -3983,18 +4205,93 @@
             document.getElementById("profileName").value.trim() ||
             "ไม่ระบุชื่อ";
           const templateSize = currentTemplateConfig.name || "Custom Template";
+          const printedPagesStr = pagesToPrint.map(p => p + 1).join(", ");
 
           await logSystemActivity(
             "PRINT",
-            `สั่งพิมพ์ป้ายอาหาร (คลิกยืนยัน) Profile: ${profileTitle} (${templateSize}) (Size: ${selectedPaperSize})`,
-            { menu_name: profileTitle, paper_size: selectedPaperSize, template: templateSize }
+            `สั่งพิมพ์ป้ายอาหาร (หน้า: ${printedPagesStr}) Profile: ${profileTitle} (${templateSize}) (Size: ${selectedPaperSize})`,
+            { menu_name: profileTitle, paper_size: selectedPaperSize, template: templateSize, pages: printedPagesStr }
           );
         } catch (err) {
           console.error("Audit log dispatch failed:", err);
         }
 
+        // Apply print classes to papers
+        papers.forEach((paper, idx) => {
+          if (pagesToPrint.includes(idx)) {
+            paper.classList.remove("print-hidden-page");
+            const pConfig = pageConfigs[idx + 1] || currentTemplateConfig || TEMPLATE_CONFIGS["buffet"];
+            if (pConfig.orientation === "landscape") {
+              paper.classList.add("print-orientation-landscape");
+              paper.classList.remove("print-orientation-portrait");
+            } else {
+              paper.classList.add("print-orientation-portrait");
+              paper.classList.remove("print-orientation-landscape");
+            }
+          } else {
+            paper.classList.add("print-hidden-page");
+            paper.classList.remove("print-last-page");
+            paper.classList.remove("print-orientation-landscape");
+            paper.classList.remove("print-orientation-portrait");
+          }
+        });
+
+        const lastIdx = pagesToPrint[pagesToPrint.length - 1];
+        if (papers[lastIdx]) {
+          papers[lastIdx].classList.add("print-last-page");
+        }
+
+        let style = document.getElementById("dynamicPrintStyle");
+        if (!style) {
+          style = document.createElement("style");
+          style.id = "dynamicPrintStyle";
+          document.head.appendChild(style);
+        }
+
+        const firstCfg = pageConfigs[pagesToPrint[0] + 1] || currentTemplateConfig || TEMPLATE_CONFIGS["buffet"];
+        const mainOri = firstCfg.orientation || "landscape";
+
+        style.innerHTML = `
+          @media print {
+            @page {
+              size: ${selectedPaperSize} ${mainOri};
+              margin: 0;
+            }
+            @page page-landscape {
+              size: ${selectedPaperSize} landscape;
+              margin: 0;
+            }
+            @page page-portrait {
+              size: ${selectedPaperSize} portrait;
+              margin: 0;
+            }
+            .a4-paper.print-orientation-landscape {
+              page: page-landscape;
+            }
+            .a4-paper.print-orientation-portrait {
+              page: page-portrait;
+            }
+          }
+        `;
+
+        const cleanupPrint = () => {
+          papers.forEach((p) => {
+            p.classList.remove("print-hidden-page");
+            p.classList.remove("print-last-page");
+            p.classList.remove("print-orientation-landscape");
+            p.classList.remove("print-orientation-portrait");
+          });
+          if (currentTemplateConfig && currentTemplateConfig.orientation) {
+            style.innerHTML = `@media print { @page { size: ${selectedPaperSize} ${currentTemplateConfig.orientation}; margin: 0; } }`;
+          }
+          window.removeEventListener("afterprint", cleanupPrint);
+        };
+
+        window.addEventListener("afterprint", cleanupPrint);
+
         setTimeout(() => {
           window.print();
+          setTimeout(cleanupPrint, 1000);
         }, 300);
       }
 
