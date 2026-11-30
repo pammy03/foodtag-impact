@@ -421,6 +421,19 @@
           overflow: hidden !important;
           box-sizing: border-box !important;
         }
+        .paper-container.print-hidden-page {
+          display: none !important;
+        }
+        .paper-container.print-last-page {
+          page-break-after: auto !important;
+          break-after: auto !important;
+        }
+        .paper-container.print-orientation-landscape {
+          page: page-landscape;
+        }
+        .paper-container.print-orientation-portrait {
+          page: page-portrait;
+        }
         .preview-paper {
           position: relative !important;
           display: flex !important;
@@ -504,7 +517,8 @@
           box-shadow: none !important;
           padding: 0 !important;
         }
-        #previewModal {
+        #previewModal,
+        #dashPrintModal {
           display: none !important;
         }
       }
@@ -836,6 +850,87 @@
             class="flex-1 py-2.5 bg-purple-600 text-white font-semibold rounded-xl hover:bg-purple-700 transition-colors active:scale-95"
           >
             ใช่, ทำสำเนา
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Print Modal with Page Selection -->
+    <div
+      id="dashPrintModal"
+      class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[150] hidden flex items-center justify-center opacity-0 modal-transition"
+      onclick="if (event.target === this) closeDashboardPrintModal()"
+    >
+      <div
+        id="dashPrintModalContent"
+        class="bg-white rounded-2xl shadow-2xl w-[580px] max-w-[95%] p-8 text-center transform scale-95 modal-transition max-h-[90vh] overflow-y-auto"
+      >
+        <div
+          class="w-14 h-14 bg-emerald-50 text-[#006d4b] rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-emerald-100"
+        >
+          <span class="material-symbols-outlined text-3xl">print</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-1">
+          Print Food Tags
+        </h3>
+        <p class="text-sm font-semibold text-slate-500 mb-4 truncate" id="dashPrintProfileTitle">
+          Profile Title
+        </p>
+
+        <!-- Page Selection (visible when totalPages > 1) -->
+        <div id="dashPrintPageSelectionArea" class="hidden text-left mb-5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <p class="text-xs font-bold text-slate-600 uppercase tracking-wide mb-3 flex items-center justify-between">
+            <span>Select Pages to Print</span>
+            <span class="text-[#006d4b] font-bold text-xs">Total: <span id="dashPrintTotalPagesCount">1</span> pages</span>
+          </p>
+          <div class="flex flex-col gap-2.5">
+            <!-- Option 1: Choose single page -->
+            <label class="flex items-center justify-between p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-[#006d4b]/40 transition-colors">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="dashPrintPageOption" value="single" checked onchange="updateDashPrintModalDetails()" class="w-4 h-4 text-[#006d4b] focus:ring-[#006d4b]">
+                <span class="text-slate-700 font-semibold text-xs whitespace-nowrap">Print Page:</span>
+              </div>
+              <select id="dashPrintSinglePageSelect" onchange="onDashPrintSinglePageChange()" onclick="event.stopPropagation(); document.querySelector('input[name=dashPrintPageOption][value=single]').checked = true; updateDashPrintModalDetails();" class="text-xs font-bold text-slate-700 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#006d4b] cursor-pointer min-w-[260px]">
+              </select>
+            </label>
+
+            <!-- Option 2: All pages -->
+            <label class="flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-[#006d4b]/40 transition-colors">
+              <input type="radio" name="dashPrintPageOption" value="all" onchange="updateDashPrintModalDetails()" class="w-4 h-4 text-[#006d4b] focus:ring-[#006d4b]">
+              <span class="text-slate-700 font-semibold text-xs" id="dashPrintOptAllText">All Pages</span>
+            </label>
+
+            <!-- Option 3: Custom pages -->
+            <label class="flex flex-col gap-2 p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-[#006d4b]/40 transition-colors">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="dashPrintPageOption" value="custom" onchange="updateDashPrintModalDetails(); document.getElementById('dashPrintCustomPageInput').focus();" class="w-4 h-4 text-[#006d4b] focus:ring-[#006d4b]">
+                <span class="text-slate-700 font-semibold text-xs">Custom Pages</span>
+              </div>
+              <input type="text" id="dashPrintCustomPageInput" placeholder="e.g. 1, 2" oninput="if(document.querySelector('input[name=dashPrintPageOption][value=custom]').checked) updateDashPrintModalDetails();" onclick="document.querySelector('input[name=dashPrintPageOption][value=custom]').checked = true; updateDashPrintModalDetails();" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg outline-none focus:ring-1 focus:ring-[#006d4b]">
+            </label>
+          </div>
+        </div>
+
+        <!-- Info / Warning message -->
+        <div
+          class="text-xs text-slate-600 mb-6 leading-relaxed bg-[#f8fafc] border border-slate-200 p-3.5 rounded-xl text-left"
+          id="dashPrintWarningMsg"
+        >
+        </div>
+
+        <div class="flex gap-3 w-full">
+          <button type="button"
+            onclick="closeDashboardPrintModal()"
+            class="flex-1 py-3 border border-slate-200 text-slate-600 font-bold rounded-xl hover:bg-slate-50 transition-colors text-sm"
+          >
+            Cancel
+          </button>
+          <button type="button"
+            onclick="proceedDashboardPrint()"
+            class="flex-1 py-3 bg-[#006d4b] text-white font-bold rounded-xl hover:bg-[#005a3d] shadow-md transition-colors flex justify-center items-center gap-2 text-sm"
+          >
+            <span class="material-symbols-outlined text-[18px]">print</span>
+            Print
           </button>
         </div>
       </div>
@@ -1391,7 +1486,7 @@
         container.innerHTML = html;
       }
 
-      function generatePaperHTML(tagData, firstPageOnly = false) {
+      function generatePaperHTML(tagData, pagesFilter = null) {
         let totalHTML = "";
         const slotsData = tagData.slotsData || {};
         const pageConfigsObj = slotsData.__pageConfigs || { "1": tagData.templateName };
@@ -1400,12 +1495,14 @@
         let globalStartSlot = 1;
 
         for (let p = 1; p <= totalPages; p++) {
-          if (firstPageOnly && p > 1) break;
+          if (pagesFilter === true && p > 1) break;
           
           const pTempName = pageConfigsObj[p] || tagData.templateName;
           const config = TEMPLATE_CONFIGS[pTempName];
           if (!config) continue;
-          
+
+          const shouldRender = !Array.isArray(pagesFilter) || pagesFilter.includes(p);
+          if (shouldRender) {
           let slotsHTML = "";
           const dims = getPaperDimensions(pTempName, tagData.paperSize);
           const endSlot = globalStartSlot + config.slots_count - 1;
@@ -1702,7 +1799,9 @@
 
           }
 
-          totalHTML += `<div class="paper-container mb-6 flex-shrink-0 relative mx-auto"><div class="preview-paper shadow-md" style="width: ${dims.w}px; height: ${dims.h}px; background: white; padding: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center;"><div class="inner-grid ${config.grid_class}">${slotsHTML}</div></div></div>`;
+            const oriClass = config.orientation === "landscape" ? "print-orientation-landscape" : "print-orientation-portrait";
+            totalHTML += `<div class="paper-container ${oriClass} mb-6 flex-shrink-0 relative mx-auto" data-page="${p}"><div class="preview-paper shadow-md" style="width: ${dims.w}px; height: ${dims.h}px; background: white; padding: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center;"><div class="inner-grid ${config.grid_class}">${slotsHTML}</div></div></div>`;
+          }
           globalStartSlot += config.slots_count;
         }
 
@@ -1921,6 +2020,7 @@
 
       let printWindowOpenedAt = 0;
       let currentPrintTag = null;
+      let currentDashPrintTag = null;
 
       function executePrint(tagId) {
         const tag = allTags.find((t) => t.id === tagId);
@@ -1934,15 +2034,260 @@
           return;
         }
 
-        // เก็บข้อมูล Tag ปัจจุบันไว้ แต่ยังไม่ Log จนกว่าหน้าต่าง Print จะปิดลง
+        const previewModal = document.getElementById("previewModal");
+        const isPreviewOpen = previewModal && !previewModal.classList.contains("hidden");
+        const initialPage = isPreviewOpen ? currentPreviewPage : 1;
+
+        openDashboardPrintModal(tag, initialPage);
+      }
+
+      function openDashboardPrintModal(tag, initialPage = 1) {
+        currentDashPrintTag = tag;
+        const modal = document.getElementById("dashPrintModal");
+        const modalContent = document.getElementById("dashPrintModalContent");
+        
+        document.getElementById("dashPrintProfileTitle").innerText = tag.title || "Food Tag Profile";
+
+        const slotsData = tag.slotsData || {};
+        const pageConfigsObj = slotsData.__pageConfigs || { "1": tag.templateName };
+        const total = Object.keys(pageConfigsObj).length;
+
+        const selectionArea = document.getElementById("dashPrintPageSelectionArea");
+        const totalCountEl = document.getElementById("dashPrintTotalPagesCount");
+        const singleSelect = document.getElementById("dashPrintSinglePageSelect");
+        const allTextEl = document.getElementById("dashPrintOptAllText");
+
+        if (total > 1) {
+          if (selectionArea) selectionArea.classList.remove("hidden");
+          if (totalCountEl) totalCountEl.innerText = total;
+          if (allTextEl) allTextEl.innerText = `All Pages (Total ${total} pages)`;
+
+          if (singleSelect) {
+            singleSelect.innerHTML = "";
+            for (let p = 1; p <= total; p++) {
+              const pTempName = pageConfigsObj[p] || tag.templateName;
+              const cfg = TEMPLATE_CONFIGS[pTempName] || {};
+              const oriText = cfg.orientation === "landscape" ? "Landscape" : "Portrait";
+              const opt = document.createElement("option");
+              opt.value = p;
+              opt.innerText = `Page ${p} (${oriText} - ${pTempName})`;
+              if (p === initialPage) opt.selected = true;
+              singleSelect.appendChild(opt);
+            }
+          }
+
+          const singleRadio = document.querySelector('input[name="dashPrintPageOption"][value="single"]');
+          if (singleRadio) singleRadio.checked = true;
+        } else {
+          if (selectionArea) selectionArea.classList.add("hidden");
+        }
+
+        const customInput = document.getElementById("dashPrintCustomPageInput");
+        if (customInput) customInput.value = "";
+
+        updateDashPrintModalDetails();
+
+        modal.classList.remove("hidden");
+        setTimeout(() => {
+          modal.classList.add("opacity-100");
+          modalContent.classList.remove("scale-95");
+        }, 10);
+      }
+
+      function onDashPrintSinglePageChange() {
+        const singleRadio = document.querySelector('input[name="dashPrintPageOption"][value="single"]');
+        if (singleRadio) singleRadio.checked = true;
+        updateDashPrintModalDetails();
+      }
+
+      function updateDashPrintModalDetails() {
+        const warningMsg = document.getElementById("dashPrintWarningMsg");
+        if (!warningMsg || !currentDashPrintTag) return;
+
+        const paperSize = currentDashPrintTag.paperSize || "A4";
+        const slotsData = currentDashPrintTag.slotsData || {};
+        const pageConfigsObj = slotsData.__pageConfigs || { "1": currentDashPrintTag.templateName };
+        const total = Object.keys(pageConfigsObj).length;
+
+        if (total <= 1) {
+          const pTemp = pageConfigsObj[1] || currentDashPrintTag.templateName;
+          const cfg = TEMPLATE_CONFIGS[pTemp] || {};
+          const oriText = cfg.orientation === "landscape" ? "Landscape" : "Portrait";
+          warningMsg.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 text-slate-700">
+                <span class="material-symbols-outlined text-base text-[#006d4b]">check_circle</span>
+                <span>Required Paper Size: <strong class="text-[#006d4b] font-bold">${paperSize}</strong></span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-700">
+                <span class="material-symbols-outlined text-base text-[#006d4b]">screen_rotation</span>
+                <span>Print Layout: <strong class="text-[#006d4b] font-bold">${oriText}</strong></span>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const optEl = document.querySelector('input[name="dashPrintPageOption"]:checked');
+        const option = optEl ? optEl.value : 'single';
+
+        if (option === 'single') {
+          const singleSelect = document.getElementById("dashPrintSinglePageSelect");
+          const selPage = singleSelect ? parseInt(singleSelect.value, 10) : 1;
+          const pTemp = pageConfigsObj[selPage] || currentDashPrintTag.templateName;
+          const cfg = TEMPLATE_CONFIGS[pTemp] || {};
+          const oriText = cfg.orientation === "landscape" ? "Landscape" : "Portrait";
+
+          warningMsg.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 text-slate-700">
+                <span class="material-symbols-outlined text-base text-[#006d4b]">check_circle</span>
+                <span>Print <strong>Page ${selPage}</strong> only (Paper Size: <strong class="text-[#006d4b]">${paperSize}</strong>)</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-700">
+                <span class="material-symbols-outlined text-base text-[#006d4b]">screen_rotation</span>
+                <span>Print Layout: <strong class="text-[#006d4b] font-bold">${oriText}</strong></span>
+              </div>
+            </div>
+          `;
+        } else if (option === 'all') {
+          const oris = [];
+          for (let p = 1; p <= total; p++) {
+            const pTemp = pageConfigsObj[p] || currentDashPrintTag.templateName;
+            const cfg = TEMPLATE_CONFIGS[pTemp] || {};
+            oris.push({ page: p, ori: cfg.orientation, name: pTemp });
+          }
+          const hasLandscape = oris.some(o => o.ori === "landscape");
+          const hasPortrait = oris.some(o => o.ori === "portrait");
+
+          if (hasLandscape && hasPortrait) {
+            const pageOriDetails = oris.map(o => `Page ${o.page} (${o.ori === 'landscape' ? 'Landscape' : 'Portrait'})`).join(', ');
+            warningMsg.innerHTML = `
+              <div class="text-amber-700 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
+                <div class="flex items-center gap-1.5 font-bold mb-1 text-amber-800">
+                  <span class="material-symbols-outlined text-base">warning</span>
+                  <span>Mixed Page Orientations Detected (${pageOriDetails})</span>
+                </div>
+                <p class="leading-relaxed">Most printers cannot switch between portrait and landscape within a single print job. <strong>We recommend printing page-by-page</strong> to avoid layout and scaling distortion.</p>
+              </div>
+            `;
+          } else {
+            const oriText = hasLandscape ? "Landscape" : "Portrait";
+            warningMsg.innerHTML = `
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 text-slate-700">
+                  <span class="material-symbols-outlined text-base text-[#006d4b]">check_circle</span>
+                  <span>Print all <strong>${total} pages</strong> (Paper Size: <strong class="text-[#006d4b]">${paperSize}</strong>)</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-700">
+                  <span class="material-symbols-outlined text-base text-[#006d4b]">screen_rotation</span>
+                  <span>Print Layout: <strong class="text-[#006d4b] font-bold">${oriText}</strong></span>
+                </div>
+              </div>
+            `;
+          }
+        } else if (option === 'custom') {
+          warningMsg.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 text-slate-700">
+                <span class="material-symbols-outlined text-base text-[#006d4b]">info</span>
+                <span>Please verify your printer <strong>Layout (Portrait/Landscape)</strong> matches the selected pages.</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-700">
+                <span class="material-symbols-outlined text-base text-[#006d4b]">check_circle</span>
+                <span>Paper Size: <strong class="text-[#006d4b]">${paperSize}</strong></span>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function closeDashboardPrintModal() {
+        const modal = document.getElementById("dashPrintModal");
+        const modalContent = document.getElementById("dashPrintModalContent");
+        modal.classList.remove("opacity-100");
+        modalContent.classList.add("scale-95");
+        setTimeout(() => {
+          modal.classList.add("hidden");
+        }, 300);
+      }
+
+      async function proceedDashboardPrint() {
+        if (!currentDashPrintTag) return;
+
+        const tag = currentDashPrintTag;
+        const slotsData = tag.slotsData || {};
+        const pageConfigsObj = slotsData.__pageConfigs || { "1": tag.templateName };
+        const total = Object.keys(pageConfigsObj).length;
+
+        let pagesToPrint = [];
+
+        if (total <= 1) {
+          pagesToPrint = [1];
+        } else {
+          const optEl = document.querySelector('input[name="dashPrintPageOption"]:checked');
+          const option = optEl ? optEl.value : 'single';
+
+          if (option === 'single') {
+            const singleSelect = document.getElementById("dashPrintSinglePageSelect");
+            const selPage = singleSelect ? parseInt(singleSelect.value, 10) : 1;
+            const targetPage = (!isNaN(selPage) && selPage >= 1 && selPage <= total) ? selPage : 1;
+            pagesToPrint.push(targetPage);
+          } else if (option === 'all') {
+            for (let i = 1; i <= total; i++) pagesToPrint.push(i);
+          } else if (option === 'custom') {
+            const inputVal = (document.getElementById("dashPrintCustomPageInput")?.value || "").trim();
+            const parts = inputVal.split(",");
+            parts.forEach(part => {
+              part = part.trim();
+              if (part.includes("-")) {
+                const [start, end] = part.split("-").map(n => parseInt(n, 10));
+                if (!isNaN(start) && !isNaN(end)) {
+                  for (let i = start; i <= end; i++) {
+                    if (i >= 1 && i <= total) pagesToPrint.push(i);
+                  }
+                }
+              } else {
+                const num = parseInt(part, 10);
+                if (!isNaN(num) && num >= 1 && num <= total) pagesToPrint.push(num);
+              }
+            });
+            pagesToPrint = [...new Set(pagesToPrint)].sort((a, b) => a - b);
+            if (pagesToPrint.length === 0) {
+              alert("⚠️ Please specify valid page numbers to print, e.g. 1, 2");
+              return;
+            }
+          }
+        }
+
+        closeDashboardPrintModal();
+
+        try {
+          const printedPagesStr = pagesToPrint.join(", ");
+          await logSystemActivity(
+            "PRINT",
+            `Print tag profile (Pages: ${printedPagesStr}) Profile: ${tag.title} (${tag.templateName}) (Size: ${tag.paperSize || "A4"})`,
+            { menu_name: tag.title, paper_size: tag.paperSize || "A4", template: tag.templateName, pages: printedPagesStr }
+          );
+        } catch (err) {
+          console.error("Audit log dispatch failed:", err);
+        }
+
         currentPrintTag = tag;
 
         const paperSize = tag.paperSize || "A4";
         const printArea = document.getElementById("printArea");
-        printArea.innerHTML = generatePaperHTML(tag);
+        printArea.innerHTML = generatePaperHTML(tag, pagesToPrint);
 
-        const config = TEMPLATE_CONFIGS[tag.templateName];
-        const orientation = config ? config.orientation : "landscape";
+        const containers = printArea.querySelectorAll(".paper-container");
+        if (containers.length > 0) {
+          containers[containers.length - 1].classList.add("print-last-page");
+        }
+
+        const firstPageNum = pagesToPrint[0];
+        const firstTemp = pageConfigsObj[firstPageNum] || tag.templateName;
+        const firstCfg = TEMPLATE_CONFIGS[firstTemp] || {};
+        const mainOri = firstCfg.orientation || "landscape";
 
         let style = document.getElementById("printPageOrientation");
         if (!style) {
@@ -1950,7 +2295,22 @@
           style.id = "printPageOrientation";
           document.head.appendChild(style);
         }
-        style.innerHTML = `@media print { @page { size: ${paperSize} ${orientation}; margin: 0; } }`;
+        style.innerHTML = `
+          @media print {
+            @page {
+              size: ${paperSize} ${mainOri};
+              margin: 0;
+            }
+            @page page-landscape {
+              size: ${paperSize} landscape;
+              margin: 0;
+            }
+            @page page-portrait {
+              size: ${paperSize} portrait;
+              margin: 0;
+            }
+          }
+        `;
 
         printArea.classList.remove("hidden");
         setTimeout(() => {
