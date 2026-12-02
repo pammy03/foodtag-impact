@@ -1143,11 +1143,11 @@
             <p class="text-sm text-slate-500" id="previewPaperText">A4 Paper</p>
           </div>
           <div id="paginationControls" class="flex items-center gap-3 print:hidden">
-            <button type="button" onclick="prevPage()" class="p-1 rounded hover:bg-slate-200 disabled:opacity-30 text-slate-400 font-bold transition-colors flex items-center justify-center" id="prevPageBtn">
+            <button type="button" onclick="prevPage()" class="p-1 rounded hover:bg-slate-200 disabled:opacity-30 text-slate-800 cursor-pointer disabled:cursor-not-allowed font-bold transition-colors flex items-center justify-center" id="prevPageBtn">
               <span class="material-symbols-outlined font-bold text-2xl">chevron_left</span>
             </button>
             <span class="text-xl font-black text-[#334155]" id="pageIndicator">Page 1/1</span>
-            <button type="button" onclick="nextPage()" class="p-1 rounded hover:bg-slate-200 disabled:opacity-30 text-slate-400 font-bold transition-colors flex items-center justify-center" id="nextPageBtn">
+            <button type="button" onclick="nextPage()" class="p-1 rounded hover:bg-slate-200 disabled:opacity-30 text-slate-800 cursor-pointer disabled:cursor-not-allowed font-bold transition-colors flex items-center justify-center" id="nextPageBtn">
               <span class="material-symbols-outlined font-bold text-2xl">chevron_right</span>
             </button>
             <button type="button" onclick="addNewPage()" class="ml-4 px-4 py-2 bg-[#006d4b] text-white text-sm font-bold rounded-lg flex items-center gap-1 hover:bg-[#005a3e] shadow-sm transition-colors">
@@ -1886,6 +1886,7 @@
                  console.log("No slotsData[1] found!");
               }
               resizePaper();
+              await linkMenusToDb();
             }
           }
           isInitialLoading = false;
@@ -2221,8 +2222,18 @@
         const menuItemsHtml = menusToRender.map((m, idx) => {
            const thSizeVal = parseInt(sTh) || 22;
            const enSizeVal = parseInt(sEn) || 22;
-           const thWhitespaceClass = 'whitespace-normal';
-           const enWhitespaceClass = 'whitespace-normal';
+           const thWhitespaceClass = 'whitespace-pre-line';
+           const enWhitespaceClass = 'whitespace-pre-line';
+           const __k = TEMPLATE_NAME_TO_KEY[slotConfig && slotConfig.name];
+           const __pickSize = (lang, dflt) => {
+             const se = menu.sizeEdits && __k && menu.sizeEdits[__k] && menu.sizeEdits[__k][lang];
+             const sv = m.display_layouts && __k && m.display_layouts[__k] && m.display_layouts[__k][lang === 'th' ? 'sizeTh' : 'sizeEn'];
+             return se || sv || dflt;
+           };
+           const mSizeTh = __pickSize('th', sTh);
+           const mSizeEn = __pickSize('en', sEn);
+           const txtTh = getMenuText(m, "name_th", slotConfig);
+           const txtEn = getMenuText(m, "name_en", slotConfig);
 
            let menuAllergensHtml = "";
 
@@ -2304,8 +2315,8 @@
 
            return `
                <div class="menu-item-group mb-2 last:mb-0 w-full flex flex-col items-center">
-               ${m.name_th ? `<div class="slot-text-th font-black mb-0.5 leading-tight text-center ${thWhitespaceClass} w-full max-w-full break-words relative" style="font-family: ${fTh}; font-size: ${sTh}; color: ${cTh};">${m.name_th}</div>` : ''}
-               ${m.name_en ? `<div class="slot-text-en font-medium leading-tight text-center ${enWhitespaceClass} w-full max-w-full break-words relative ${menu.uppercaseEn ? 'uppercase' : ''}" style="font-family: ${fEn}; font-size: ${sEn}; color: ${cEn};">${m.name_en}</div>` : ''}
+               ${txtTh ? `<div class="slot-text-th font-black mb-0.5 leading-tight text-center ${thWhitespaceClass} w-full max-w-full break-words relative" style="font-family: ${fTh}; font-size: ${mSizeTh}; color: ${cTh};">${escapeMenuText(txtTh)}</div>` : ''}
+               ${txtEn ? `<div class="slot-text-en font-medium leading-tight text-center ${enWhitespaceClass} w-full max-w-full break-words relative ${menu.uppercaseEn ? 'uppercase' : ''}" style="font-family: ${fEn}; font-size: ${mSizeEn}; color: ${cEn};">${escapeMenuText(txtEn)}</div>` : ''}
                ${menuAllergensHtml}
              </div>
            `;
@@ -2756,8 +2767,9 @@
                                 ${index + 1}
                             </div>
                             <div class="flex-1 min-w-0 pr-1">
-                                <div class="text-[13px] font-bold text-slate-700 truncate">${m.name_th || "No Thai Name"}</div>
-                                <div class="text-[11px] text-slate-500 truncate">${m.name_en || "No English Name"}</div>
+                                <textarea rows="1" oninput="updateMenuName(${index}, 'name_th', this.value); autoGrowTextarea(this)" placeholder="ชื่อภาษาไทย" title="แก้ไขชื่อเฉพาะ Tag นี้ (กด Enter เพื่อขึ้นบรรทัดใหม่) ไม่กระทบฐานข้อมูลเมนู" class="menu-name-input w-full resize-none overflow-hidden bg-white border border-slate-300 shadow-sm hover:border-[#006d4b]/60 focus:border-[#006d4b] focus:ring-2 focus:ring-[#006d4b]/20 focus:outline-none rounded-md px-2 py-1.5 mb-1 text-[13px] font-bold text-slate-700 leading-snug transition-all">${escapeMenuText(getMenuText(m, "name_th", currentTemplateConfig))}</textarea>
+                                <textarea rows="1" oninput="updateMenuName(${index}, 'name_en', this.value); autoGrowTextarea(this)" placeholder="English name" title="แก้ไขชื่อเฉพาะ Tag นี้ (กด Enter เพื่อขึ้นบรรทัดใหม่) ไม่กระทบฐานข้อมูลเมนู" class="menu-name-input w-full resize-none overflow-hidden bg-white border border-slate-300 shadow-sm hover:border-[#006d4b]/60 focus:border-[#006d4b] focus:ring-2 focus:ring-[#006d4b]/20 focus:outline-none rounded-md px-2 py-1.5 text-[12px] text-slate-600 leading-snug transition-all">${escapeMenuText(getMenuText(m, "name_en", currentTemplateConfig))}</textarea>
+
                             </div>
                             <button type="button" onclick="removeMenu(${index})" class="w-6 h-6 flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-md transition-colors shrink-0" title="Remove menu">
                                 <span class="material-symbols-outlined text-[16px]">close</span>
@@ -2771,17 +2783,18 @@
             }
         }
         if (menuCount) menuCount.innerText = menusToRender.length;
+        if (menuListContainer) menuListContainer.querySelectorAll(".menu-name-input").forEach(autoGrowTextarea);
 
         document.getElementById("menuSearch").value = "";
 
         setCustomDropdownUI("fontSelectTh", menu.fontTh || globalSettings.fontTh);
-        document.getElementById("fontSizeTh").value = parseInt(
-          menu.fontSizeTh || globalSettings.fontSizeTh,
+        document.getElementById("fontSizeTh").value = effectiveFontSize(
+          menu, "th", menu.fontSizeTh || globalSettings.fontSizeTh,
         );
 
         setCustomDropdownUI("fontSelectEn", menu.fontEn || globalSettings.fontEn);
-        document.getElementById("fontSizeEn").value = parseInt(
-          menu.fontSizeEn || globalSettings.fontSizeEn,
+        document.getElementById("fontSizeEn").value = effectiveFontSize(
+          menu, "en", menu.fontSizeEn || globalSettings.fontSizeEn,
         );
         if(document.getElementById("uppercaseEn")) document.getElementById("uppercaseEn").checked = !!menu.uppercaseEn;
         
@@ -2997,6 +3010,214 @@
         }
 
         if(typeof window.syncGenericDropdowns === 'function') window.syncGenericDropdowns();
+      }
+
+      function escapeMenuText(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function autoGrowTextarea(el) {
+        el.style.height = "auto";
+        el.style.height = el.scrollHeight + "px";
+      }
+
+      // Text shown on the tag for a menu, per template.
+      // Priority: edit made on this tag -> saved layout in DB (menus.display_layouts) -> plain name.
+      // name_th / name_en themselves are never modified, so searching keeps working.
+      function getMenuText(m, field, cfg) {
+        if (!m) return "";
+        const key = cfg && TEMPLATE_NAME_TO_KEY[cfg.name];
+        const short = field === "name_th" ? "th" : "en";
+        if (key) {
+          const edited = m.tag_edits && m.tag_edits[key] && m.tag_edits[key][short];
+          if (typeof edited === "string") return edited;
+          const saved = m.display_layouts && m.display_layouts[key] && m.display_layouts[key][short];
+          if (typeof saved === "string") return saved;
+        }
+        return m[field] || "";
+      }
+
+      // Old tags only store names. Re-link each menu to its row in the "menus" table (by exact name)
+      // so saved layouts apply and edits can be remembered.
+      async function linkMenusToDb() {
+        try {
+          const { data: rows, error } = await dbClient.from("menus").select("id, name_th, name_en, display_layouts");
+          if (error || !rows) return;
+          const map = {};
+          rows.forEach((r) => { map[(r.name_th || "") + "|" + (r.name_en || "")] = r; });
+          Object.keys(slotsData).forEach((k) => {
+            if (isNaN(Number(k))) return;
+            const slot = slotsData[k];
+            if (!slot) return;
+            if ((!slot.menus || slot.menus.length === 0) && (slot.name_th || slot.name_en)) {
+              slot.menus = [{
+                name_th: slot.name_th, name_en: slot.name_en,
+                allergens: slot.allergens, main_allergens: slot.main_allergens,
+                main_ingredient_ids: slot.main_ingredient_ids, main_ingredient_names: slot.main_ingredient_names
+              }];
+            }
+            (slot.menus || []).forEach((m) => {
+              if (m.db_id) return;
+              const r = map[(m.name_th || "") + "|" + (m.name_en || "")];
+              if (r) { m.db_id = r.id; m.display_layouts = r.display_layouts || null; }
+            });
+          });
+          renderActiveSlotOnly();
+          if (slotsData[activeSlot]) updateInputs(slotsData[activeSlot]);
+        } catch (e) { console.error("linkMenusToDb failed", e); }
+      }
+
+      // On Save Profile (Admin / Super Admin): push any line-break edits made in this profile to the central menu DB
+      async function persistLayoutEdits() {
+        if (!canSaveMenuLayout()) return;
+        // Template sizes used by the pages of this job
+        const jobKeys = [...new Set(Object.keys(pageConfigs)
+          .map((p) => pageConfigs[p] && TEMPLATE_NAME_TO_KEY[pageConfigs[p].name])
+          .filter(Boolean))];
+
+        // Group menu entries by DB id (same menu may appear in many slots/pages)
+        const groups = {};
+        const slotKeys = Object.keys(slotsData).filter((k) => !isNaN(Number(k)) && slotsData[k]);
+        slotKeys.forEach((k) => {
+          (slotsData[k].menus || []).forEach((m) => {
+            if (!m.db_id) return;
+            (groups[m.db_id] = groups[m.db_id] || []).push(m);
+          });
+        });
+
+        for (const id of Object.keys(groups)) {
+          const entries = groups[id];
+          const base = entries[0];
+          const hasTextEdit = entries.some((m) => m.tag_edits && Object.keys(m.tag_edits).length);
+          const sizeSlots = slotKeys.filter((k) => slotsData[k].sizeEdits && (slotsData[k].menus || []).some((m) => String(m.db_id) === id));
+          if (!hasTextEdit && sizeSlots.length === 0) continue;
+
+          const layouts = JSON.parse(JSON.stringify(base.display_layouts || {}));
+          let source = null;
+
+          // 1) text / line-break edits
+          entries.forEach((m) => {
+            Object.keys(m.tag_edits || {}).forEach((key) => {
+              const cur = layouts[key] || {};
+              const e = m.tag_edits[key];
+              const th = e.th !== undefined ? e.th : (cur.th !== undefined ? cur.th : (base.name_th || ""));
+              const en = e.en !== undefined ? e.en : (cur.en !== undefined ? cur.en : (base.name_en || ""));
+              layouts[key] = layouts[key] || {};
+              if (th === (base.name_th || "") && en === (base.name_en || "")) { delete layouts[key].th; delete layouts[key].en; }
+              else { layouts[key].th = th; layouts[key].en = en; source = { th, en }; }
+            });
+          });
+          // remember the same line breaks for other template sizes used in this job (if none saved yet)
+          if (source) jobKeys.forEach((key) => {
+            layouts[key] = layouts[key] || {};
+            if (layouts[key].th === undefined && layouts[key].en === undefined) { layouts[key].th = source.th; layouts[key].en = source.en; }
+          });
+
+          // 2) font-size edits (only for the template size they were made on)
+          sizeSlots.forEach((k) => {
+            const se = slotsData[k].sizeEdits;
+            Object.keys(se).forEach((key) => {
+              layouts[key] = layouts[key] || {};
+              if (se[key].th) layouts[key].sizeTh = se[key].th;
+              if (se[key].en) layouts[key].sizeEn = se[key].en;
+            });
+          });
+
+          Object.keys(layouts).forEach((key) => { if (Object.keys(layouts[key]).length === 0) delete layouts[key]; });
+
+          const { error } = await dbClient.from("menus")
+            .update({ display_layouts: Object.keys(layouts).length ? layouts : null })
+            .eq("id", base.db_id);
+          if (error) { console.error("persistLayoutEdits failed", error); continue; }
+          entries.forEach((m) => { m.display_layouts = layouts; delete m.tag_edits; });
+          sizeSlots.forEach((k) => { delete slotsData[k].sizeEdits; });
+        }
+      }
+
+      function recordSizeEdit(lang, size) {
+        const key = TEMPLATE_NAME_TO_KEY[currentTemplateConfig && currentTemplateConfig.name];
+        const slot = slotsData[activeSlot];
+        if (!key || !slot) return;
+        slot.sizeEdits = slot.sizeEdits || {};
+        slot.sizeEdits[key] = slot.sizeEdits[key] || {};
+        slot.sizeEdits[key][lang] = size + "px";
+      }
+
+      // Font size shown in the input: edit on this tag -> saved size of the menu (per template) -> slot/global default
+      function effectiveFontSize(slot, lang, fallback) {
+        const key = TEMPLATE_NAME_TO_KEY[currentTemplateConfig && currentTemplateConfig.name];
+        const m = slot && slot.menus && slot.menus[0];
+        const saved = m && m.display_layouts && key && m.display_layouts[key] && m.display_layouts[key][lang === "th" ? "sizeTh" : "sizeEn"];
+        const edited = slot && slot.sizeEdits && key && slot.sizeEdits[key] && slot.sizeEdits[key][lang];
+        return parseInt(edited || saved || fallback);
+      }
+
+      function canSaveMenuLayout() {
+        try {
+          const u = JSON.parse(localStorage.getItem("userData"));
+          return !!u && (u.role === "Admin" || u.role === "Super Admin");
+        } catch (e) { return false; }
+      }
+
+      // Edit a menu name for THIS tag only (stored in slotsData -> saved_tags). Never writes to the "menus" DB table.
+      function updateMenuName(index, field, value) {
+        const slot = slotsData[activeSlot];
+        if (!slot || !slot.menus || !slot.menus[index]) return;
+        const m = slot.menus[index];
+        const key = TEMPLATE_NAME_TO_KEY[currentTemplateConfig && currentTemplateConfig.name];
+        if (m.db_id && key) {
+          // Menu from DB: keep the real name intact, store the line-break layout per template
+          m.tag_edits = m.tag_edits || {};
+          m.tag_edits[key] = m.tag_edits[key] || {};
+          m.tag_edits[key][field === "name_th" ? "th" : "en"] = value;
+        } else {
+          m[field] = value;
+          if (index === 0) slot[field] = value;
+        }
+        renderActiveSlotOnly();
+      }
+
+      // Admin / Super Admin: save the current line-break layout of this template into the central menu DB
+      async function saveMenuLayout(index) {
+        if (!canSaveMenuLayout()) {
+          alert("เฉพาะ Admin และ Super Admin เท่านั้นที่บันทึกลงฐานข้อมูลได้");
+          return;
+        }
+        const m = slotsData[activeSlot] && slotsData[activeSlot].menus && slotsData[activeSlot].menus[index];
+        if (!m || !m.db_id) return;
+        const cfg = currentTemplateConfig;
+        const key = TEMPLATE_NAME_TO_KEY[cfg.name];
+        if (!key) return;
+        const th = getMenuText(m, "name_th", cfg);
+        const en = getMenuText(m, "name_en", cfg);
+        if (!confirm(`บันทึกการจัดหน้าของ "${cfg.name}" ลงฐานข้อมูลเมนูกลาง?\nทุก Tag ที่ใช้เมนูนี้ในขนาดนี้จะแสดงตามนี้`)) return;
+
+        const layouts = JSON.parse(JSON.stringify(m.display_layouts || {}));
+        if (th === (m.name_th || "") && en === (m.name_en || "")) delete layouts[key];
+        else layouts[key] = { th, en };
+
+        try {
+          const { error } = await dbClient
+            .from("menus")
+            .update({ display_layouts: Object.keys(layouts).length ? layouts : null })
+            .eq("id", m.db_id);
+          if (error) throw error;
+          m.display_layouts = layouts;
+          if (m.tag_edits) delete m.tag_edits[key];
+          if (typeof logSystemActivity === "function") {
+            await logSystemActivity("EDIT", `บันทึกการจัดหน้าเมนู (${cfg.name}): ${m.name_th || m.name_en}`);
+          }
+          alert("✅ บันทึกการจัดหน้าลงฐานข้อมูลเมนูแล้ว");
+          updateInputs(slotsData[activeSlot]);
+          renderActiveSlotOnly();
+        } catch (err) {
+          console.error(err);
+          alert("❌ บันทึกไม่สำเร็จ: " + err.message + "\n(ตรวจสอบว่าเพิ่มคอลัมน์ display_layouts ใน Supabase แล้ว)");
+        }
       }
 
       function removeMenu(index) {
@@ -3320,6 +3541,8 @@
         menus.push({
             name_th: menu.name_th,
             name_en: menu.name_en,
+            db_id: menu.id,
+            display_layouts: menu.display_layouts || null,
             allergens: menu.allergens,
             main_allergens: menu.main_allergens,
             main_ingredient_ids: menu.main_ingredient_ids,
@@ -3537,6 +3760,7 @@
                 pageConfigsStr[p] = pageConfigs[p].name || pageConfigs[p].templateName || "Buffet / Coffee Break";
               }
             }
+            await persistLayoutEdits();
             slotsData.__pageConfigs = pageConfigsStr;
 
             const newTag = {
@@ -4721,6 +4945,7 @@
 
       function changeFontSizeTh(size) {
         if (!slotsData[activeSlot]) slotsData[activeSlot] = {};
+        recordSizeEdit("th", size);
         const globalSettings = typeof getGlobalSettings === "function" ? getGlobalSettings() : {};
         if (size + "px" === (globalSettings.fontSizeTh || "22px")) {
             delete slotsData[activeSlot].fontSizeTh;
@@ -4970,6 +5195,7 @@
 
       function changeFontSizeEn(size) {
         if (!slotsData[activeSlot]) slotsData[activeSlot] = {};
+        recordSizeEdit("en", size);
         const globalSettings = typeof getGlobalSettings === "function" ? getGlobalSettings() : {};
         if (size + "px" === (globalSettings.fontSizeEn || "22px")) {
             delete slotsData[activeSlot].fontSizeEn;

@@ -1583,8 +1583,25 @@
             }
 
             const menuItemsHtml = menusToRender.map((m, idx) => {
-               const thWhitespaceClass = 'whitespace-normal';
-               const enWhitespaceClass = 'whitespace-normal';
+               const thWhitespaceClass = 'whitespace-pre-line';
+               const enWhitespaceClass = 'whitespace-pre-line';
+               const __layoutKey = { "Plate / Food Stall": "plate", "Western Set": "western", "Buffet / Coffee Break": "buffet", "Mini Tag": "mini" }[pTempName];
+               const __pick = (field, short) => {
+                 const ed = m.tag_edits && m.tag_edits[__layoutKey] && m.tag_edits[__layoutKey][short];
+                 if (typeof ed === "string") return ed;
+                 const sv = m.display_layouts && m.display_layouts[__layoutKey] && m.display_layouts[__layoutKey][short];
+                 if (typeof sv === "string") return sv;
+                 return m[field] || "";
+               };
+               const __pickSize = (lang, dflt) => {
+                 const se = menu.sizeEdits && menu.sizeEdits[__layoutKey] && menu.sizeEdits[__layoutKey][lang];
+                 const sv = m.display_layouts && m.display_layouts[__layoutKey] && m.display_layouts[__layoutKey][lang === "th" ? "sizeTh" : "sizeEn"];
+                 return se || sv || dflt;
+               };
+               const mSizeTh = __pickSize("th", sTh);
+               const mSizeEn = __pickSize("en", sEn);
+               const txtTh = __pick("name_th", "th");
+               const txtEn = __pick("name_en", "en");
 
                let menuAllergensHtml = "";
 
@@ -1684,8 +1701,8 @@
 
                return `
                    <div class="menu-item-group mb-2 last:mb-0 w-full flex flex-col items-center">
-                   ${m.name_th ? `<div class="slot-text-th font-black mb-0.5 leading-tight text-center ${thWhitespaceClass} w-full max-w-full break-words relative" style="font-family: ${fTh}; font-size: ${sTh}; color: ${cTh};">${m.name_th}</div>` : ''}
-                   ${m.name_en ? `<div class="slot-text-en font-medium leading-tight text-center ${enWhitespaceClass} w-full max-w-full break-words relative ${menu.uppercaseEn ? 'uppercase' : ''}" style="font-family: ${fEn}; font-size: ${sEn}; color: ${cEn};">${m.name_en}</div>` : ''}
+                   ${txtTh ? `<div class="slot-text-th font-black mb-0.5 leading-tight text-center ${thWhitespaceClass} w-full max-w-full break-words relative" style="font-family: ${fTh}; font-size: ${mSizeTh}; color: ${cTh};">${String(txtTh).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>` : ''}
+                   ${txtEn ? `<div class="slot-text-en font-medium leading-tight text-center ${enWhitespaceClass} w-full max-w-full break-words relative ${menu.uppercaseEn ? 'uppercase' : ''}" style="font-family: ${fEn}; font-size: ${mSizeEn}; color: ${cEn};">${String(txtEn).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>` : ''}
                    ${menuAllergensHtml}
                  </div>
                `;
