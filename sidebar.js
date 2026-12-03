@@ -26,9 +26,6 @@ function injectSidebar() {
       <a href="bg-database.html" id="nav-bg-db" class="flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-slate-50 hover:text-slate-800 rounded-lg font-semibold text-base transition-all">
         <span class="material-symbols-outlined text-[24px]">wallpaper</span> Backgrounds
       </a>
-      <a href="font-database.html" id="nav-font-db" class="flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-slate-50 hover:text-slate-800 rounded-lg font-semibold text-base transition-all">
-        <span class="material-symbols-outlined text-[24px]">font_download</span> Font Gallery
-      </a>
       <a href="divider-database.html" id="nav-divider-db" class="flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-slate-50 hover:text-slate-800 rounded-lg font-semibold text-base transition-all">
         <span class="material-symbols-outlined text-[24px]">horizontal_rule</span> Divider Gallery
       </a>
@@ -45,6 +42,9 @@ function injectSidebar() {
   if (userData.role === "Super Admin") {
     navItems += `
       <hr class="my-3 border-slate-200">
+      <a href="font-database.html" id="nav-font-db" class="flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-slate-50 hover:text-slate-800 rounded-lg font-semibold text-base transition-all">
+        <span class="material-symbols-outlined text-[24px]">font_download</span> Font Gallery
+      </a>
       <a href="logs.html" id="nav-logs" class="flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-slate-50 hover:text-slate-800 rounded-lg font-semibold text-base transition-all">
         <span class="material-symbols-outlined text-[24px]">history</span> Activity Logs
       </a>
