@@ -275,7 +275,8 @@ function injectSidebar() {
                     <input type="text" id="defFontColorEnText" class="w-full px-3 py-2.5 text-sm uppercase font-mono border border-slate-200 rounded-lg outline-none focus:border-[#006d4b]" value="#0F172A" oninput="document.getElementById('defFontColorEn').value = this.value">
                   </div>
                 </div>
-              </div>
+              <div class="col-span-3 grid grid-cols-2 gap-5 border-t border-slate-200 pt-5"><div><label class="block text-sm font-bold text-slate-600 mb-2">Thai Format</label><div class="def-fmt-toolbar" id="defFmtToolbarTh"><button type="button" id="defFmt-bold-Th" data-fmt="bold" title="ตัวหนา / Bold" onclick="defFmtToggle('Th','bold')" class="def-fmt-btn"><span class="material-symbols-outlined">format_bold</span></button><button type="button" id="defFmt-italic-Th" data-fmt="italic" title="ตัวเอียง / Italic" onclick="defFmtToggle('Th','italic')" class="def-fmt-btn"><span class="material-symbols-outlined">format_italic</span></button><button type="button" id="defFmt-underline-Th" data-fmt="underline" title="ขีดเส้นใต้ / Underline" onclick="defFmtToggle('Th','underline')" class="def-fmt-btn"><span class="material-symbols-outlined">format_underlined</span></button><button type="button" id="defFmt-strike-Th" data-fmt="strike" title="ขีดฆ่า / Strikethrough" onclick="defFmtToggle('Th','strike')" class="def-fmt-btn"><span class="material-symbols-outlined">strikethrough_s</span></button><div class="def-fmt-sep"></div><button type="button" id="defFmt-spacing-Th" data-fmt="spacing" title="ระยะห่างระหว่างตัวอักษร" onclick="defFmtTogglePanel('Th')" class="def-fmt-btn"><span class="material-symbols-outlined">format_letter_spacing</span></button></div><div id="defSpacingPanelTh" class="hidden mt-2 p-3 bg-white border border-slate-200 rounded-xl shadow-md"><label class="block text-sm font-bold text-slate-600 mb-2">ระยะห่างระหว่างตัวอักษร</label><div class="flex items-center gap-3"><input type="range" id="defSpacingRangeTh" min="-50" max="300" step="1" value="0" oninput="defFmtSetSpacing('Th', this.value)" class="flex-1 accent-[#006d4b] cursor-pointer" /><input type="number" id="defSpacingNumTh" min="-50" max="300" value="0" oninput="defFmtSetSpacing('Th', this.value)" class="w-20 px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#006d4b] text-sm text-slate-600 text-center" /></div></div></div><div><label class="block text-sm font-bold text-slate-600 mb-2">English Format</label><div class="def-fmt-toolbar" id="defFmtToolbarEn"><button type="button" id="defFmt-bold-En" data-fmt="bold" title="ตัวหนา / Bold" onclick="defFmtToggle('En','bold')" class="def-fmt-btn"><span class="material-symbols-outlined">format_bold</span></button><button type="button" id="defFmt-italic-En" data-fmt="italic" title="ตัวเอียง / Italic" onclick="defFmtToggle('En','italic')" class="def-fmt-btn"><span class="material-symbols-outlined">format_italic</span></button><button type="button" id="defFmt-underline-En" data-fmt="underline" title="ขีดเส้นใต้ / Underline" onclick="defFmtToggle('En','underline')" class="def-fmt-btn"><span class="material-symbols-outlined">format_underlined</span></button><button type="button" id="defFmt-strike-En" data-fmt="strike" title="ขีดฆ่า / Strikethrough" onclick="defFmtToggle('En','strike')" class="def-fmt-btn"><span class="material-symbols-outlined">strikethrough_s</span></button><button type="button" id="defFmt-caps-En" data-fmt="caps" title="ตัวพิมพ์ใหญ่ / Caps" onclick="defFmtToggle('En','caps')" class="def-fmt-btn"><span class="def-fmt-aa">aA</span></button><div class="def-fmt-sep"></div><button type="button" id="defFmt-spacing-En" data-fmt="spacing" title="ระยะห่างระหว่างตัวอักษร" onclick="defFmtTogglePanel('En')" class="def-fmt-btn"><span class="material-symbols-outlined">format_letter_spacing</span></button></div><div id="defSpacingPanelEn" class="hidden mt-2 p-3 bg-white border border-slate-200 rounded-xl shadow-md"><label class="block text-sm font-bold text-slate-600 mb-2">ระยะห่างระหว่างตัวอักษร</label><div class="flex items-center gap-3"><input type="range" id="defSpacingRangeEn" min="-50" max="300" step="1" value="0" oninput="defFmtSetSpacing('En', this.value)" class="flex-1 accent-[#006d4b] cursor-pointer" /><input type="number" id="defSpacingNumEn" min="-50" max="300" value="0" oninput="defFmtSetSpacing('En', this.value)" class="w-20 px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#006d4b] text-sm text-slate-600 text-center" /></div></div></div></div>
+                </div>
             </div>
             
             <!-- Slot Badge Defaults -->
@@ -429,6 +430,7 @@ function injectSidebar() {
                         <input type="text" id="defLabelTitleColorText" class="w-full px-3 py-2.5 text-sm uppercase font-mono border border-slate-200 rounded-lg outline-none focus:border-[#006d4b]" value="#D32F2F" oninput="document.getElementById('defLabelTitleColor').value = this.value">
                       </div>
                     </div>
+                  <div class="col-span-4"><label class="block text-sm font-bold text-slate-600 mb-2">Format</label><div class="def-fmt-toolbar" id="defFmtToolbarTitle"><button type="button" id="defFmt-bold-Title" data-fmt="bold" title="ตัวหนา / Bold" onclick="defFmtToggle('Title','bold')" class="def-fmt-btn"><span class="material-symbols-outlined">format_bold</span></button><button type="button" id="defFmt-italic-Title" data-fmt="italic" title="ตัวเอียง / Italic" onclick="defFmtToggle('Title','italic')" class="def-fmt-btn"><span class="material-symbols-outlined">format_italic</span></button><button type="button" id="defFmt-underline-Title" data-fmt="underline" title="ขีดเส้นใต้ / Underline" onclick="defFmtToggle('Title','underline')" class="def-fmt-btn"><span class="material-symbols-outlined">format_underlined</span></button><button type="button" id="defFmt-strike-Title" data-fmt="strike" title="ขีดฆ่า / Strikethrough" onclick="defFmtToggle('Title','strike')" class="def-fmt-btn"><span class="material-symbols-outlined">strikethrough_s</span></button><button type="button" id="defFmt-caps-Title" data-fmt="caps" title="ตัวพิมพ์ใหญ่ / Caps" onclick="defFmtToggle('Title','caps')" class="def-fmt-btn"><span class="def-fmt-aa">aA</span></button><div class="def-fmt-sep"></div><button type="button" id="defFmt-spacing-Title" data-fmt="spacing" title="ระยะห่างระหว่างตัวอักษร" onclick="defFmtTogglePanel('Title')" class="def-fmt-btn"><span class="material-symbols-outlined">format_letter_spacing</span></button></div><div id="defSpacingPanelTitle" class="hidden mt-2 p-3 bg-white border border-slate-200 rounded-xl shadow-md"><label class="block text-sm font-bold text-slate-600 mb-2">ระยะห่างระหว่างตัวอักษร</label><div class="flex items-center gap-3"><input type="range" id="defSpacingRangeTitle" min="-50" max="300" step="1" value="0" oninput="defFmtSetSpacing('Title', this.value)" class="flex-1 accent-[#006d4b] cursor-pointer" /><input type="number" id="defSpacingNumTitle" min="-50" max="300" value="0" oninput="defFmtSetSpacing('Title', this.value)" class="w-20 px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#006d4b] text-sm text-slate-600 text-center" /></div></div></div>
                   </div>
                 </div>
                 
@@ -456,6 +458,7 @@ function injectSidebar() {
                         <input type="text" id="defLabelContainColorText" class="w-full px-3 py-2.5 text-sm uppercase font-mono border border-slate-200 rounded-lg outline-none focus:border-red-500" value="#D32F2F" oninput="document.getElementById('defLabelContainColor').value = this.value">
                       </div>
                     </div>
+                  <div class="col-span-4"><label class="block text-sm font-bold text-slate-600 mb-2">Format</label><div class="def-fmt-toolbar" id="defFmtToolbarContain"><button type="button" id="defFmt-bold-Contain" data-fmt="bold" title="ตัวหนา / Bold" onclick="defFmtToggle('Contain','bold')" class="def-fmt-btn"><span class="material-symbols-outlined">format_bold</span></button><button type="button" id="defFmt-italic-Contain" data-fmt="italic" title="ตัวเอียง / Italic" onclick="defFmtToggle('Contain','italic')" class="def-fmt-btn"><span class="material-symbols-outlined">format_italic</span></button><button type="button" id="defFmt-underline-Contain" data-fmt="underline" title="ขีดเส้นใต้ / Underline" onclick="defFmtToggle('Contain','underline')" class="def-fmt-btn"><span class="material-symbols-outlined">format_underlined</span></button><button type="button" id="defFmt-strike-Contain" data-fmt="strike" title="ขีดฆ่า / Strikethrough" onclick="defFmtToggle('Contain','strike')" class="def-fmt-btn"><span class="material-symbols-outlined">strikethrough_s</span></button><button type="button" id="defFmt-caps-Contain" data-fmt="caps" title="ตัวพิมพ์ใหญ่ / Caps" onclick="defFmtToggle('Contain','caps')" class="def-fmt-btn"><span class="def-fmt-aa">aA</span></button><div class="def-fmt-sep"></div><button type="button" id="defFmt-spacing-Contain" data-fmt="spacing" title="ระยะห่างระหว่างตัวอักษร" onclick="defFmtTogglePanel('Contain')" class="def-fmt-btn"><span class="material-symbols-outlined">format_letter_spacing</span></button></div><div id="defSpacingPanelContain" class="hidden mt-2 p-3 bg-white border border-slate-200 rounded-xl shadow-md"><label class="block text-sm font-bold text-slate-600 mb-2">ระยะห่างระหว่างตัวอักษร</label><div class="flex items-center gap-3"><input type="range" id="defSpacingRangeContain" min="-50" max="300" step="1" value="0" oninput="defFmtSetSpacing('Contain', this.value)" class="flex-1 accent-[#006d4b] cursor-pointer" /><input type="number" id="defSpacingNumContain" min="-50" max="300" value="0" oninput="defFmtSetSpacing('Contain', this.value)" class="w-20 px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#006d4b] text-sm text-slate-600 text-center" /></div></div></div>
                   </div>
                 </div>
                 
@@ -483,6 +486,7 @@ function injectSidebar() {
                         <input type="text" id="defLabelMayContainColorText" class="w-full px-3 py-2.5 text-sm uppercase font-mono border border-slate-200 rounded-lg outline-none focus:border-emerald-500" value="#D32F2F" oninput="document.getElementById('defLabelMayContainColor').value = this.value">
                       </div>
                     </div>
+                  <div class="col-span-4"><label class="block text-sm font-bold text-slate-600 mb-2">Format</label><div class="def-fmt-toolbar" id="defFmtToolbarMayContain"><button type="button" id="defFmt-bold-MayContain" data-fmt="bold" title="ตัวหนา / Bold" onclick="defFmtToggle('MayContain','bold')" class="def-fmt-btn"><span class="material-symbols-outlined">format_bold</span></button><button type="button" id="defFmt-italic-MayContain" data-fmt="italic" title="ตัวเอียง / Italic" onclick="defFmtToggle('MayContain','italic')" class="def-fmt-btn"><span class="material-symbols-outlined">format_italic</span></button><button type="button" id="defFmt-underline-MayContain" data-fmt="underline" title="ขีดเส้นใต้ / Underline" onclick="defFmtToggle('MayContain','underline')" class="def-fmt-btn"><span class="material-symbols-outlined">format_underlined</span></button><button type="button" id="defFmt-strike-MayContain" data-fmt="strike" title="ขีดฆ่า / Strikethrough" onclick="defFmtToggle('MayContain','strike')" class="def-fmt-btn"><span class="material-symbols-outlined">strikethrough_s</span></button><button type="button" id="defFmt-caps-MayContain" data-fmt="caps" title="ตัวพิมพ์ใหญ่ / Caps" onclick="defFmtToggle('MayContain','caps')" class="def-fmt-btn"><span class="def-fmt-aa">aA</span></button><div class="def-fmt-sep"></div><button type="button" id="defFmt-spacing-MayContain" data-fmt="spacing" title="ระยะห่างระหว่างตัวอักษร" onclick="defFmtTogglePanel('MayContain')" class="def-fmt-btn"><span class="material-symbols-outlined">format_letter_spacing</span></button></div><div id="defSpacingPanelMayContain" class="hidden mt-2 p-3 bg-white border border-slate-200 rounded-xl shadow-md"><label class="block text-sm font-bold text-slate-600 mb-2">ระยะห่างระหว่างตัวอักษร</label><div class="flex items-center gap-3"><input type="range" id="defSpacingRangeMayContain" min="-50" max="300" step="1" value="0" oninput="defFmtSetSpacing('MayContain', this.value)" class="flex-1 accent-[#006d4b] cursor-pointer" /><input type="number" id="defSpacingNumMayContain" min="-50" max="300" value="0" oninput="defFmtSetSpacing('MayContain', this.value)" class="w-20 px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#006d4b] text-sm text-slate-600 text-center" /></div></div></div>
                   </div>
                 </div>
               </div>
@@ -805,6 +809,136 @@ async function syncGlobalSettings() {
   }
 }
 
+// ===== Text formatting toolbar (shared) =====
+const TAG_FMT_BASE = { boldTh: true, boldTitle: true, boldContain: true, boldMayContain: true, capsContain: true, capsMayContain: true };
+const TAG_FMT_LANGS = ["Th", "En", "Title", "Contain", "MayContain"];
+function tagFmtKey(prop, lang) {
+  if (prop === "caps") return lang === "En" ? "uppercaseEn" : "caps" + lang;
+  return prop + lang;
+}
+function tagFmtKeys() {
+  const keys = [];
+  TAG_FMT_LANGS.forEach((L) => {
+    ["bold", "italic", "underline", "strike", "spacing"].forEach((p) => keys.push(tagFmtKey(p, L)));
+    if (L !== "Th") keys.push(tagFmtKey("caps", L));
+  });
+  return keys;
+}
+// Effective format = built-in base < Global Settings < per-slot override
+function tagFmtEff(m) {
+  let g = {};
+  try { g = getGlobalSettings() || {}; } catch (e) {}
+  const out = { ...TAG_FMT_BASE };
+  tagFmtKeys().forEach((k) => {
+    if (g[k] !== undefined && g[k] !== null) out[k] = g[k];
+    if (m && m[k] !== undefined && m[k] !== null) out[k] = m[k];
+  });
+  if (m) { out.alignTh = m.alignTh; out.alignEn = m.alignEn; }
+  return out;
+}
+function tagFmtStyle(m, lang) {
+  const e = tagFmtEff(m);
+  const deco = [];
+  if (e["underline" + lang]) deco.push("underline");
+  if (e["strike" + lang]) deco.push("line-through");
+  let s = "";
+  if (e["italic" + lang]) s += "font-style:italic;";
+  if (deco.length) s += "text-decoration:" + deco.join(" ") + ";";
+  if (e["align" + lang]) s += "text-align:" + e["align" + lang] + ";";
+  if (e["spacing" + lang]) s += "letter-spacing:" + (e["spacing" + lang] / 1000) + "em;";
+  return s;
+}
+
+// Pick a real lighter/bolder font file from the same family when bold is toggled
+// (many uploaded fonts such as "aptos-bold" have the weight baked into the font itself).
+function tagFontExists(name) {
+  try {
+    const n = name.toLowerCase();
+    return Array.from(document.fonts).some((f) => f.family.replace(/["']/g, "").trim().toLowerCase() === n);
+  } catch (e) { return false; }
+}
+function tagFontSplit(fontStr) {
+  const m = String(fontStr || "").match(/^\s*['"]?([^'",]+?)['"]?\s*(,.*)?$/);
+  return m ? { name: m[1].trim(), rest: m[2] || "" } : { name: "", rest: "" };
+}
+function tagFontResolve(fontStr, bold) {
+  const { name, rest } = tagFontSplit(fontStr);
+  if (!name) return { font: fontStr, swapped: false };
+  const m = name.match(/^(.*?)[-_ ]?(extrabold|semibold|black|bold|light)(?:[-_ ]?italic)?$/i);
+  if (!bold && m && m[1] && tagFontExists(m[1])) return { font: "'" + m[1] + "'" + rest, swapped: true };
+  if (bold && !m) {
+    for (const suffix of ["-bold", " Bold", "-Bold", "_bold"]) {
+      if (tagFontExists(name + suffix)) return { font: "'" + name + suffix + "'" + rest, swapped: true };
+    }
+  }
+  return { font: fontStr, swapped: false };
+}
+function tagFontPick(fontStr, bold) { return tagFontResolve(fontStr, bold).font; }
+function tagBoldCls(fontStr, bold, onCls, offCls) {
+  if (!bold) return offCls;
+  return tagFontResolve(fontStr, true).swapped ? "font-normal" : onCls;
+}
+(function () {
+  let t = null, lastLen = 0;
+  const check = () => {
+    const el = document.getElementById("custom-uploaded-fonts");
+    if (!el || el.textContent.length === lastLen || !el.textContent.includes("@font-face")) return;
+    lastLen = el.textContent.length;
+    clearTimeout(t);
+    t = setTimeout(() => window.dispatchEvent(new CustomEvent("globalSettingsUpdated")), 300);
+  };
+  new MutationObserver(check).observe(document.head, { childList: true, subtree: true, characterData: true });
+})();
+
+// ===== Global Settings: formatting toolbar =====
+(function () {
+  if (document.getElementById("defFmtStyle")) return;
+  const st = document.createElement("style");
+  st.id = "defFmtStyle";
+  st.textContent = ".def-fmt-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;background:#fff;border:1px solid #e2e8f0;border-radius:12px}" +
+    ".def-fmt-btn{min-width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;color:#64748b;transition:all .15s;cursor:pointer;border:1px solid transparent}" +
+    ".def-fmt-btn:hover{background:#eef2f6;color:#1e293b}.def-fmt-btn .material-symbols-outlined{font-size:20px}" +
+    ".def-fmt-aa{font-size:14px;font-weight:700}.def-fmt-btn.fmt-on{background:#e6f4ec;color:#006d4b;border-color:#006d4b}" +
+    ".def-fmt-sep{width:1px;height:20px;background:#cbd5e1;margin:0 4px}";
+  document.head.appendChild(st);
+})();
+let defFmtState = {};
+function defFmtLoad(settings) {
+  defFmtState = {};
+  tagFmtKeys().forEach((k) => {
+    defFmtState[k] = settings[k] !== undefined && settings[k] !== null ? settings[k] : (TAG_FMT_BASE[k] !== undefined ? TAG_FMT_BASE[k] : (k.startsWith("spacing") ? 0 : false));
+  });
+  defFmtRefresh();
+}
+function defFmtRefresh() {
+  TAG_FMT_LANGS.forEach((L) => {
+    document.querySelectorAll("#defFmtToolbar" + L + " .def-fmt-btn").forEach((b) => {
+      const p = b.dataset.fmt;
+      if (p === "spacing") b.classList.toggle("fmt-on", !document.getElementById("defSpacingPanel" + L).classList.contains("hidden"));
+      else b.classList.toggle("fmt-on", !!defFmtState[tagFmtKey(p, L)]);
+    });
+    const v = defFmtState["spacing" + L] || 0;
+    const r = document.getElementById("defSpacingRange" + L), n = document.getElementById("defSpacingNum" + L);
+    if (r) r.value = v;
+    if (n && document.activeElement !== n) n.value = v;
+  });
+}
+function defFmtToggle(L, prop) {
+  const k = tagFmtKey(prop, L);
+  defFmtState[k] = !defFmtState[k];
+  defFmtRefresh();
+}
+function defFmtTogglePanel(L) {
+  document.getElementById("defSpacingPanel" + L).classList.toggle("hidden");
+  defFmtRefresh();
+}
+function defFmtSetSpacing(L, v) {
+  v = parseFloat(v); if (isNaN(v)) v = 0;
+  defFmtState["spacing" + L] = Math.max(-50, Math.min(300, v));
+  defFmtRefresh();
+}
+function defFmtCollect() { return { ...defFmtState }; }
+
 function getGlobalSettings() {
   const stored = localStorage.getItem("globalDefaultSettings");
   let settings = stored ? JSON.parse(stored) : {};
@@ -979,6 +1113,7 @@ function openSettingsModal() {
   setVal("defLabelMayContainSize", settings.labelMayContainSize);
   setVal("defLabelMayContainFont", settings.labelMayContainFont);
 
+  defFmtLoad(settings);
   setCheck("defShowHeader", settings.showHeader);
   setCheck("defShowBadge", settings.showBadge !== false);
   setVal("defHeaderText", settings.headerText);
@@ -1122,6 +1257,7 @@ async function saveGlobalSettings() {
     labelMayContainColor: document.getElementById("defLabelMayContainColor").value,
     labelMayContainSize: document.getElementById("defLabelMayContainSize").value,
     labelMayContainFont: document.getElementById("defLabelMayContainFont").value,
+    ...defFmtCollect(),
     showHeader: document.getElementById("defShowHeader").checked,
     showBadge: document.getElementById("defShowBadge").checked,
     headerText: document.getElementById("defHeaderText").value,
