@@ -109,6 +109,50 @@ async function applyAllFontsToDocument() {
   const familyQuery = PRELOADED_GOOGLE_FONTS.map(f => `family=${encodeURIComponent(f)}`).join('&');
   googleLink.href = `https://fonts.googleapis.com/css2?${familyQuery}&display=swap`;
 
+  // 6.1b Inject full weight ranges (100-900) for multi-weight Google Fonts so thinner/bolder adjustments work smoothly
+  let weightLinkId = 'core-google-fonts-weights';
+  let weightLink = document.getElementById(weightLinkId);
+  if (!weightLink) {
+    weightLink = document.createElement('link');
+    weightLink.id = weightLinkId;
+    weightLink.rel = 'stylesheet';
+    document.head.appendChild(weightLink);
+  }
+  const MULTI_WEIGHT_FONTS = {
+    "Kanit": "100;200;300;400;500;600;700;800;900",
+    "Prompt": "100;200;300;400;500;600;700;800;900",
+    "Sarabun": "100;200;300;400;500;600;700;800",
+    "Mali": "200;300;400;500;600;700",
+    "Niramit": "200;300;400;500;600;700",
+    "Chakra Petch": "300;400;500;600;700",
+    "Fahkwang": "200;300;400;500;600;700",
+    "K2D": "100;200;300;400;500;600;700;800",
+    "Kodchasan": "200;300;400;500;600;700",
+    "KoHo": "200;300;400;500;600;700",
+    "Krub": "200;300;400;500;600;700",
+    "Pridi": "200;300;400;500;600;700",
+    "Taviraj": "100;200;300;400;500;600;700;800;900",
+    "Trirong": "100;200;300;400;500;600;700;800;900",
+    "Roboto": "100;300;400;500;700;900",
+    "Open Sans": "300;400;500;600;700;800",
+    "Lato": "100;300;400;700;900",
+    "Montserrat": "100;200;300;400;500;600;700;800;900",
+    "Poppins": "100;200;300;400;500;600;700;800;900",
+    "Inter": "100;200;300;400;500;600;700;800;900",
+    "Oswald": "200;300;400;500;600;700",
+    "Raleway": "100;200;300;400;500;600;700;800;900",
+    "Nunito": "200;300;400;500;600;700;800;900",
+    "Ubuntu": "300;400;500;700",
+    "Playfair Display": "400;500;600;700;800;900",
+    "Merriweather": "300;400;700;900",
+    "Rubik": "300;400;500;600;700;800;900",
+    "Lora": "400;500;600;700"
+  };
+  const weightQuery = Object.entries(MULTI_WEIGHT_FONTS)
+    .map(([f, w]) => `family=${encodeURIComponent(f)}:wght@${w}`)
+    .join('&');
+  weightLink.href = `https://fonts.googleapis.com/css2?${weightQuery}&display=swap`;
+
   // 6.2 Inject Custom Fonts from Supabase
   const customFonts = await getCustomFontsFromDB();
   let customStyleId = 'custom-uploaded-fonts';

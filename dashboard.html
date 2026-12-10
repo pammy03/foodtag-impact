@@ -1639,7 +1639,7 @@
 
                    mainHtml = `
                      <div class="w-full mt-2">
-                       <div class="${tagBoldCls(labelContainFont, tagFmtEff(menu).boldContain, 'font-black', 'font-normal')} tracking-widest text-center mb-1 w-full ${tagFmtEff(menu).capsContain ? 'uppercase' : (labelContainText === labelContainText.toUpperCase() ? 'lowercase' : '')}" style="${tagFmtStyle(menu,'Contain')}font-family: ${tagFontPick(labelContainFont, tagFmtEff(menu).boldContain)}; color: ${labelContainColor}; font-size: ${labelContainSize}; line-height: 1.1;">${labelContainText}</div>
+                       <div class="${tagBoldCls(labelContainFont, tagFmtEff(menu).boldContain, 'font-black', 'font-normal')} tracking-widest text-center mb-1 w-full ${tagFmtEff(menu).capsContain ? 'uppercase' : (labelContainText === labelContainText.toUpperCase() ? 'lowercase' : '')}" style="${tagFmtStyle(menu,'Contain',m,__layoutKey)}font-family: ${tagFontPick(labelContainFont, tagFmtEff(menu).boldContain)}; color: ${labelContainColor}; font-size: ${labelContainSize}; line-height: 1.1;">${labelContainText}</div>
                        <div class="allergen-container">${icons}</div>
                      </div>`;
                  }
@@ -1676,7 +1676,7 @@
                    const labelMayContainFont = menu.labelMayContainFont || globalSettings.labelMayContainFont || "'Aptos', sans-serif";
                    containHtml = `
                      <div class="w-full mt-2">
-                       <div class="${tagBoldCls(labelMayContainFont, tagFmtEff(menu).boldMayContain, 'font-black', 'font-normal')} tracking-widest text-center mb-1 w-full ${tagFmtEff(menu).capsMayContain ? 'uppercase' : (labelText === labelText.toUpperCase() ? 'lowercase' : '')}" style="${tagFmtStyle(menu,'MayContain')}font-family: ${tagFontPick(labelMayContainFont, tagFmtEff(menu).boldMayContain)}; color: ${labelColor}; font-size: ${labelSize}; line-height: 1.1;">${labelText}</div>
+                       <div class="${tagBoldCls(labelMayContainFont, tagFmtEff(menu).boldMayContain, 'font-black', 'font-normal')} tracking-widest text-center mb-1 w-full ${tagFmtEff(menu).capsMayContain ? 'uppercase' : (labelText === labelText.toUpperCase() ? 'lowercase' : '')}" style="${tagFmtStyle(menu,'MayContain',m,__layoutKey)}font-family: ${tagFontPick(labelMayContainFont, tagFmtEff(menu).boldMayContain)}; color: ${labelColor}; font-size: ${labelSize}; line-height: 1.1;">${labelText}</div>
                        <div class="allergen-container">${icons}</div>
                      </div>`;
                  }
@@ -1692,7 +1692,7 @@
                    const allergensTitleHtml = `
                      <div class="w-[85%] mx-auto flex items-center justify-center mb-0.5 mt-1">
                        ${lineHtml}
-                       <div class="mx-3 ${tagBoldCls(titleFont, tagFmtEff(menu).boldTitle, 'font-bold', 'font-normal')} ${tagFmtEff(menu).capsTitle ? 'uppercase' : ''}" style="${tagFmtStyle(menu,'Title')}font-family: ${tagFontPick(titleFont, tagFmtEff(menu).boldTitle)}; color: ${titleColor}; font-size: ${titleSize};">${titleText}</div>
+                       <div class="mx-3 ${tagBoldCls(titleFont, tagFmtEff(menu).boldTitle, 'font-bold', 'font-normal')} ${tagFmtEff(menu).capsTitle ? 'uppercase' : ''}" style="${tagFmtStyle(menu,'Title',m,__layoutKey)}font-family: ${tagFontPick(titleFont, tagFmtEff(menu).boldTitle)}; color: ${titleColor}; font-size: ${titleSize};">${titleText}</div>
                        ${lineHtml}
                      </div>`;
                    menuAllergensHtml = `<div class="w-full flex flex-col items-center mt-1 space-y-1.5">${allergensTitleHtml}${mainHtml}${containHtml}</div>`;
@@ -1701,8 +1701,8 @@
 
                return `
                    <div class="menu-item-group mb-2 last:mb-0 w-full flex flex-col items-center">
-                   ${txtTh ? `<div class="slot-text-th ${tagBoldCls(fTh, tagFmtEff(menu).boldTh, 'font-black', 'font-normal')} mb-0.5 leading-tight text-center ${thWhitespaceClass} w-full max-w-full break-words relative" style="${tagFmtStyle(menu,'Th')}font-family: ${tagFontPick(fTh, tagFmtEff(menu).boldTh)}; font-size: ${mSizeTh}; color: ${cTh};">${String(txtTh).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>` : ''}
-                   ${txtEn ? `<div class="slot-text-en ${tagBoldCls(fEn, tagFmtEff(menu).boldEn, 'font-bold', 'font-medium')} leading-tight text-center ${enWhitespaceClass} w-full max-w-full break-words relative ${tagFmtEff(menu).uppercaseEn ? 'uppercase' : ''}" style="${tagFmtStyle(menu,'En')}font-family: ${tagFontPick(fEn, tagFmtEff(menu).boldEn)}; font-size: ${mSizeEn}; color: ${cEn};">${String(txtEn).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>` : ''}
+                   ${txtTh ? `<div class="slot-text-th ${tagBoldCls(fTh, tagFmtEff(menu).boldTh, 'font-black', 'font-normal')} mb-0.5 leading-tight text-center ${thWhitespaceClass} w-full max-w-full break-words relative" style="${tagFmtStyle(menu,'Th',m,__layoutKey)}font-family: ${tagFontPick(fTh, tagFmtEff(menu).boldTh)}; font-size: ${mSizeTh}; color: ${cTh};">${String(txtTh).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>` : ''}
+                   ${txtEn ? `<div class="slot-text-en ${tagBoldCls(fEn, tagFmtEff(menu).boldEn, 'font-bold', 'font-medium')} leading-tight text-center ${enWhitespaceClass} w-full max-w-full break-words relative ${tagFmtEff(menu).uppercaseEn ? 'uppercase' : ''}" style="${tagFmtStyle(menu,'En',m,__layoutKey)}font-family: ${tagFontPick(fEn, tagFmtEff(menu).boldEn)}; font-size: ${mSizeEn}; color: ${cEn};">${String(txtEn).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>` : ''}
                    ${menuAllergensHtml}
                  </div>
                `;
@@ -1710,10 +1710,11 @@
 
             let headerHtml = "";
             if (menu.showHeader && menu.headerText) {
-                const hFont = menu.headerFont || globalSettings.fontEn || "'Aptos', sans-serif";
-                const hSize = menu.headerFontSize || "30px";
-                const hColor = menu.headerFontColor || "#1e293b";
-                headerHtml = `<div class="w-full text-center mb-3 font-bold" style="font-family: ${hFont}; font-size: ${hSize}; color: ${hColor};">${menu.headerText}</div>`;
+                const hFont = menu.headerFont || globalSettings.headerFont || globalSettings.fontEn || "'Aptos', sans-serif";
+                const hSize = menu.headerFontSize || globalSettings.headerFontSize || "30px";
+                const hColor = menu.headerFontColor || globalSettings.headerFontColor || "#1e293b";
+                const __hdrLayoutKey = { "Plate / Food Stall": "plate", "Western Set": "western", "Buffet / Coffee Break": "buffet", "Mini Tag": "mini" }[pTempName];
+                headerHtml = `<div class="w-full text-center mb-3 ${tagBoldCls(hFont, tagFmtEff(menu).boldHeader, 'font-bold', 'font-normal')} ${tagFmtEff(menu).capsHeader ? 'uppercase' : ''}" style="${tagFmtStyle(menu,'Header',menusToRender[0],__hdrLayoutKey)}font-family: ${tagFontPick(hFont, tagFmtEff(menu).boldHeader)}; font-size: ${hSize}; color: ${hColor};">${menu.headerText}</div>`;
             }
 
             let badgeHtml = "";
