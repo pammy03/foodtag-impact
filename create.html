@@ -87,7 +87,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        transform-origin: center center;
+        transform-origin: top left;
         transition: outline 0.3s;
       }
 
@@ -127,7 +127,8 @@
         grid-template-rows: repeat(2, 50%);
       }
 
-      .slot {
+      .slot,
+      .canva-clone-slot {
         box-sizing: border-box;
         position: relative;
         display: flex;
@@ -141,32 +142,173 @@
         border-bottom: 1px solid #64748b !important;
       }
 
-      .grid-plate .slot:nth-child(2n) {
+      .grid-plate .slot:nth-child(2n),
+      .grid-plate .canva-clone-slot:nth-child(2n) {
         border-right: none !important;
       }
-      .grid-plate .slot {
+      .grid-plate .slot,
+      .grid-plate .canva-clone-slot {
         border-bottom: none !important;
       }
 
-      .grid-western .slot:nth-child(2n) {
+      .grid-western .slot:nth-child(2n),
+      .grid-western .canva-clone-slot:nth-child(2n) {
         border-right: none !important;
       }
-      .grid-western .slot:nth-child(n + 3) {
+      .grid-western .slot:nth-child(n + 3),
+      .grid-western .canva-clone-slot:nth-child(n + 3) {
         border-bottom: none !important;
       }
 
-      .grid-buffet .slot:nth-child(2n) {
+      .grid-buffet .slot:nth-child(2n),
+      .grid-buffet .canva-clone-slot:nth-child(2n) {
         border-right: none !important;
       }
-      .grid-buffet .slot:nth-child(n + 3) {
+      .grid-buffet .slot:nth-child(n + 3),
+      .grid-buffet .canva-clone-slot:nth-child(n + 3) {
         border-bottom: none !important;
       }
 
-      .grid-mini .slot:nth-child(3n) {
+      .grid-mini .slot:nth-child(3n),
+      .grid-mini .canva-clone-slot:nth-child(3n) {
         border-right: none !important;
       }
-      .grid-mini .slot:nth-child(n + 4) {
+      .grid-mini .slot:nth-child(n + 4),
+      .grid-mini .canva-clone-slot:nth-child(n + 4) {
         border-bottom: none !important;
+      }
+
+      .canva-clone-paper {
+        background: white;
+        padding: 0;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transform-origin: top left;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      /* Canva-style Preview Scrollbars (Horizontal & Vertical) */
+      .canva-scrollbar::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+      }
+      .canva-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .canva-scrollbar::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+      .canva-scrollbar::-webkit-scrollbar-thumb {
+        background-color: #b8bfc9;
+        border-radius: 9999px;
+        border: 3px solid transparent;
+        background-clip: content-box;
+      }
+      .canva-scrollbar::-webkit-scrollbar-thumb:hover {
+        background-color: #94a3b8;
+      }
+      .canva-scrollbar::-webkit-scrollbar-thumb:active {
+        background-color: #64748b;
+      }
+
+      /* Hide native scrollbar on main preview viewport (replaced by persistent Canva scrollbars) */
+      .canva-native-scroll-hidden {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .canva-native-scroll-hidden::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Persistent Always-Visible Canva Scrollbar Tracks & Thumbs */
+      .canva-custom-scroll-track {
+        position: absolute;
+        z-index: 15;
+        border-radius: 9999px;
+        background: rgba(203, 213, 225, 0.35);
+        user-select: none;
+        transition: background-color 0.15s ease;
+      }
+      .canva-custom-scroll-track:hover {
+        background: rgba(203, 213, 225, 0.6);
+      }
+      .canva-custom-scroll-thumb {
+        position: absolute;
+        border-radius: 9999px;
+        background: #aeb6c2;
+        cursor: grab;
+        transition: background-color 0.15s ease;
+      }
+      .canva-custom-scroll-thumb:hover {
+        background: #8c96a6;
+      }
+      .canva-custom-scroll-thumb.dragging {
+        background: #64748b;
+        cursor: grabbing;
+      }
+
+      /* Canva-style Zoom Range Slider */
+      .canva-zoom-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 6px;
+        border-radius: 9999px;
+        background: linear-gradient(
+          to right,
+          #94a3b8 0%,
+          #94a3b8 var(--slider-pct, 30%),
+          #dce1e8 var(--slider-pct, 30%),
+          #dce1e8 100%
+        );
+        outline: none;
+        cursor: pointer;
+      }
+      .canva-zoom-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 9999px;
+        background: #ffffff;
+        border: 1.5px solid #cbd5e1;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+        cursor: pointer;
+        transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      }
+      .canva-zoom-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.1);
+        border-color: #006d4b;
+        box-shadow: 0 2px 6px rgba(0, 109, 75, 0.28);
+      }
+      .canva-zoom-slider::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 9999px;
+        background: #ffffff;
+        border: 1.5px solid #cbd5e1;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+        cursor: pointer;
+        transition: transform 0.12s ease, border-color 0.12s ease;
+      }
+      .canva-zoom-slider::-moz-range-thumb:hover {
+        transform: scale(1.1);
+        border-color: #006d4b;
+      }
+
+      /* Zoomed canvas pan cursor when holding Space */
+      #paperScrollViewport.canva-pan-ready {
+        cursor: grab;
+      }
+      #paperScrollViewport.canva-panning {
+        cursor: grabbing;
+        user-select: none;
+      }
+      #paperScrollViewport.canva-panning * {
+        pointer-events: none !important;
       }
 
       .slot.active {
@@ -205,7 +347,8 @@
         header,
         aside,
         .preview-header,
-        #paginationControls {
+        #paginationControls,
+        .canva-print-hide {
           display: none !important;
         }
         main {
@@ -216,11 +359,22 @@
           height: auto !important;
           overflow: visible !important;
         }
+        #canvaWorkspace,
+        #paperScrollViewport,
+        #paperScrollInner,
+        #paperStage,
         #paperContainer {
           display: block !important;
+          position: static !important;
           width: 100% !important;
           height: auto !important;
+          min-width: 0 !important;
+          min-height: 0 !important;
           padding: 0 !important;
+          margin: 0 !important;
+          overflow: visible !important;
+          box-shadow: none !important;
+          background: white !important;
         }
 
         .a4-paper {
@@ -419,9 +573,9 @@
 
     <div class="flex-1 flex overflow-hidden">
       <aside
-        class="w-[460px] max-w-[45vw] bg-white border-r border-slate-200 flex flex-col z-10 shadow-lg shrink-0"
+        class="w-[410px] max-w-[45vw] bg-white border-r border-slate-200 flex flex-col z-10 shadow-lg shrink-0"
       >
-        <div class="flex-1 overflow-y-auto p-6 space-y-6 scroll-area">
+        <div class="flex-1 overflow-y-auto p-4 space-y-5 scroll-area">
           <div>
             <label class="block text-[18px] font-bold text-slate-700 mb-2"
               >Title</label
@@ -1108,79 +1262,218 @@
           </div>
         </div>
 
-        <div class="p-6 bg-[#ebf0f4] border-t border-slate-200 shrink-0">
+        <div class="px-4 py-3.5 bg-[#ebf0f4] border-t border-slate-200 shrink-0">
           <button type="button"
             onclick="showPrintWarningModal()"
-            class="w-full py-4 bg-gradient-to-r from-[#448660] to-[#8be3b0] text-white font-bold rounded-xl shadow-md hover:opacity-90 transition-all flex items-center justify-center gap-2 text-lg tracking-wide mb-3"
+            class="w-full py-3.5 bg-gradient-to-r from-[#448660] to-[#8be3b0] text-white font-bold rounded-xl shadow-md hover:opacity-90 transition-all flex items-center justify-center gap-2 text-base tracking-wide mb-2.5"
           >
             <span class="material-symbols-outlined">print</span> PRINT
           </button>
           <div class="grid grid-cols-2 gap-2">
             <button type="button"
-              onclick="exportFile('jpg')"
-              class="py-2.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-600 hover:bg-slate-50 flex items-center justify-center gap-2 text-[13px] shadow-sm transition-all"
+              id="exportMenuTriggerBtn"
+              onclick="showExportMenuModal()"
+              class="py-2.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-600 hover:bg-slate-50 hover:border-[#006d4b]/40 hover:text-[#006d4b] flex items-center justify-center gap-2 text-[13px] shadow-sm transition-all"
             >
-              <span class="material-symbols-outlined text-[18px]">image</span
-              >JPG
-            </button>
-            <button type="button"
-              onclick="exportFile('png')"
-              class="py-2.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-600 hover:bg-slate-50 flex items-center justify-center gap-2 text-[13px] shadow-sm transition-all"
-            >
-              <span class="material-symbols-outlined text-[18px]">image</span
-              >PNG
-            </button>
-            <button type="button"
-              onclick="exportFile('pdf')"
-              class="py-2.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-600 hover:bg-slate-50 flex items-center justify-center gap-2 text-[13px] shadow-sm transition-all"
-            >
-              <span class="material-symbols-outlined text-[18px]"
-                >picture_as_pdf</span
-              >PDF
+              <span class="material-symbols-outlined text-[18px]">download</span
+              >EXPORT
             </button>
             <button type="button"
               onclick="shareDirectly()"
-              class="py-2.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-600 hover:bg-slate-50 flex items-center justify-center gap-2 text-[13px] shadow-sm transition-all"
+              class="py-2.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-600 hover:bg-slate-50 hover:border-[#006d4b]/40 hover:text-[#006d4b] flex items-center justify-center gap-2 text-[13px] shadow-sm transition-all"
             >
               <span class="material-symbols-outlined text-[18px]">share</span
               >SHARE
-            </button>
-            <button type="button"
-              onclick="exportFile('copy')"
-              class="col-span-2 py-2.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-600 hover:bg-slate-50 flex items-center justify-center gap-2 text-[13px] shadow-sm transition-all"
-            >
-              <span class="material-symbols-outlined text-[18px]">content_copy</span>COPY IMAGE
             </button>
           </div>
         </div>
       </aside>
 
-      <main class="flex-1 bg-slate-200 flex flex-col overflow-hidden relative">
-        <div class="preview-header p-6 pb-2 flex-shrink-0 z-10 flex justify-between items-center">
-          <div>
-            <h2 class="text-2xl font-black text-[#006d4b] uppercase tracking-tight">Preview</h2>
-            <p class="text-sm text-slate-500" id="previewPaperText">A4 Paper</p>
+      <main class="flex-1 bg-[#e8edf2] flex flex-col overflow-hidden relative min-w-0">
+        <span class="hidden" id="previewPaperText">A4 Paper</span>
+
+        <!-- Canva-style Preview Workspace (Scrollable Zoom Canvas + Persistent Scrollbars + Grid View Overlay) -->
+        <div id="canvaWorkspace" class="flex-1 relative overflow-hidden bg-[#e8edf2]">
+          <!-- Scrollable Single-Page Preview Viewport -->
+          <div id="paperScrollViewport" class="w-full h-full overflow-auto canva-native-scroll-hidden relative">
+            <div id="paperScrollInner" style="min-width: 100%; min-height: 100%; width: max-content; height: max-content; display: flex; padding: 28px; box-sizing: border-box;">
+              <div id="paperStage" class="relative m-auto flex-shrink-0 overflow-hidden bg-white shadow-[0_6px_28px_rgba(15,23,42,0.14)] rounded-[2px]">
+                <div id="paperContainer" class="relative w-full h-full">
+                  <!-- Pages will be generated here -->
+                </div>
+              </div>
+            </div>
           </div>
-          <div id="paginationControls" class="flex items-center gap-3 print:hidden">
-            <button type="button" onclick="prevPage()" class="p-1 rounded hover:bg-slate-200 disabled:opacity-30 text-slate-800 cursor-pointer disabled:cursor-not-allowed font-bold transition-colors flex items-center justify-center" id="prevPageBtn">
-              <span class="material-symbols-outlined font-bold text-2xl">chevron_left</span>
-            </button>
-            <span class="text-xl font-black text-[#334155]" id="pageIndicator">Page 1/1</span>
-            <button type="button" onclick="nextPage()" class="p-1 rounded hover:bg-slate-200 disabled:opacity-30 text-slate-800 cursor-pointer disabled:cursor-not-allowed font-bold transition-colors flex items-center justify-center" id="nextPageBtn">
-              <span class="material-symbols-outlined font-bold text-2xl">chevron_right</span>
-            </button>
-            <button type="button" onclick="addNewPage()" class="ml-4 px-4 py-2 bg-[#006d4b] text-white text-sm font-bold rounded-lg flex items-center gap-1 hover:bg-[#005a3e] shadow-sm transition-colors">
-              <span class="material-symbols-outlined text-[18px] font-bold">add</span> Add Page
-            </button>
-            <button type="button" onclick="showDeletePageConfirmModal()" class="ml-2 px-3 py-2 bg-red-50 text-red-600 hover:bg-red-100 disabled:opacity-30 disabled:hover:bg-red-50 text-sm font-bold rounded-lg flex items-center justify-center transition-colors" id="deletePageBtn" title="Delete Current Page">
-              <span class="material-symbols-outlined text-[20px]">delete</span>
-            </button>
+
+          <!-- Always-Visible Canva Horizontal Scrollbar (shown whenever zoomed/overflowing horizontally) -->
+          <div id="canvaHScrollTrack" class="canva-print-hide print:hidden canva-custom-scroll-track hidden" style="left: 12px; right: 12px; bottom: 6px; height: 10px;">
+            <div id="canvaHScrollThumb" class="canva-custom-scroll-thumb" style="top: 1px; bottom: 1px; left: 0; width: 60px;"></div>
+          </div>
+
+          <!-- Always-Visible Canva Vertical Scrollbar (shown whenever zoomed/overflowing vertically) -->
+          <div id="canvaVScrollTrack" class="canva-print-hide print:hidden canva-custom-scroll-track hidden" style="top: 12px; bottom: 12px; right: 6px; width: 10px;">
+            <div id="canvaVScrollThumb" class="canva-custom-scroll-thumb" style="left: 1px; right: 1px; top: 0; height: 60px;"></div>
+          </div>
+
+          <!-- Canva-style Grid View Overlay (All Pages Overview) -->
+          <div id="canvaGridView" class="canva-print-hide print:hidden hidden absolute inset-0 z-20 bg-[#e8edf2] overflow-y-auto canva-scrollbar">
+            <div id="canvaGridContainer" class="p-6 grid gap-6 items-start">
+              <!-- Grid cards rendered dynamically -->
+            </div>
           </div>
         </div>
-        <div id="paperContainer" class="flex-1 w-full h-full flex justify-center items-center overflow-hidden p-6">
-          <!-- Pages will be generated here -->
+
+        <!-- Canva-style Page Thumbnail Filmstrip -->
+        <div id="canvaPageStrip" class="canva-print-hide print:hidden bg-[#f4f6f9] border-t border-slate-200/90 flex-shrink-0 overflow-hidden transition-all duration-200">
+          <div id="canvaStripScroll" class="w-full overflow-x-auto canva-scrollbar">
+            <div id="canvaStripList" class="flex items-center gap-3 px-6 py-2.5 w-max mx-auto">
+              <!-- Page thumbnails + Add Page button rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Canva-style Bottom Control Bar -->
+        <div id="canvaBottomBar" class="canva-print-hide print:hidden h-12 bg-white border-t border-slate-200 px-4 flex items-center justify-between gap-3 flex-shrink-0 select-none z-30 relative">
+          <!-- Left: Reset Zoom button -->
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="setCanvaZoomFit()" id="canvaFitBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center gap-1.5 transition-colors" title="Reset Zoom">
+              <span class="material-symbols-outlined text-[17px]">fit_screen</span>
+              <span class="hidden sm:inline">Reset Zoom</span>
+            </button>
+          </div>
+
+          <!-- Right: Zoom Slider, %, Pages Strip Toggle, Page Count, Grid View, Fullscreen Presentation -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Zoom Controls -->
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="stepCanvaZoom(-10)" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors" title="Zoom Out">
+                <span class="material-symbols-outlined text-[18px]">remove</span>
+              </button>
+              <input
+                type="range"
+                id="canvaZoomSlider"
+                min="20"
+                max="250"
+                step="1"
+                value="100"
+                oninput="onCanvaZoomSliderInput(this.value)"
+                class="canva-zoom-slider w-24 sm:w-36"
+                title="Zoom"
+              />
+              <button type="button" onclick="stepCanvaZoom(10)" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors" title="Zoom In">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+              </button>
+
+              <!-- Zoom Percentage Button + Presets Popover -->
+              <div class="relative">
+                <button type="button" id="canvaZoomMenuBtn" onclick="toggleCanvaZoomMenu(event)" class="min-w-[52px] px-2 py-1 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 tabular-nums transition-colors text-center" title="Zoom Options">
+                  <span id="canvaZoomLabel">100%</span>
+                </button>
+                <div id="canvaZoomMenu" class="hidden absolute bottom-full right-0 mb-2 w-40 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50">
+                  <button type="button" onclick="setCanvaZoomFit(); closeCanvaZoomMenu();" class="w-full px-3.5 py-2 text-left text-xs font-semibold text-[#006d4b] hover:bg-[#f0fdf4] flex items-center justify-between">
+                    <span>Reset Zoom</span>
+                    <span class="material-symbols-outlined text-[15px]">fit_screen</span>
+                  </button>
+                  <div class="my-1 border-t border-slate-100"></div>
+                  <button type="button" onclick="setCanvaZoomPercent(50); closeCanvaZoomMenu();" class="w-full px-3.5 py-1.5 text-left text-xs font-medium text-slate-700 hover:bg-slate-100">50%</button>
+                  <button type="button" onclick="setCanvaZoomPercent(75); closeCanvaZoomMenu();" class="w-full px-3.5 py-1.5 text-left text-xs font-medium text-slate-700 hover:bg-slate-100">75%</button>
+                  <button type="button" onclick="setCanvaZoomPercent(100); closeCanvaZoomMenu();" class="w-full px-3.5 py-1.5 text-left text-xs font-medium text-slate-700 hover:bg-slate-100">100%</button>
+                  <button type="button" onclick="setCanvaZoomPercent(125); closeCanvaZoomMenu();" class="w-full px-3.5 py-1.5 text-left text-xs font-medium text-slate-700 hover:bg-slate-100">125%</button>
+                  <button type="button" onclick="setCanvaZoomPercent(150); closeCanvaZoomMenu();" class="w-full px-3.5 py-1.5 text-left text-xs font-medium text-slate-700 hover:bg-slate-100">150%</button>
+                  <button type="button" onclick="setCanvaZoomPercent(200); closeCanvaZoomMenu();" class="w-full px-3.5 py-1.5 text-left text-xs font-medium text-slate-700 hover:bg-slate-100">200%</button>
+                  <button type="button" onclick="setCanvaZoomPercent(250); closeCanvaZoomMenu();" class="w-full px-3.5 py-1.5 text-left text-xs font-medium text-slate-700 hover:bg-slate-100">250%</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+
+            <!-- Pages Filmstrip Toggle Pill -->
+            <button type="button" id="canvaPagesToggleBtn" onclick="toggleCanvaPageStrip()" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors bg-slate-200/80 text-slate-800 hover:bg-slate-200" title="Show/Hide Pages">
+              <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="11" rx="2"></rect>
+                <rect x="3" y="17" width="4.5" height="4" rx="1"></rect>
+                <rect x="9.75" y="17" width="4.5" height="4" rx="1"></rect>
+                <rect x="16.5" y="17" width="4.5" height="4" rx="1"></rect>
+              </svg>
+              <span>Pages</span>
+            </button>
+
+            <!-- Page Counter (1 / 1) -->
+            <button type="button" onclick="toggleCanvaPageStrip()" id="canvaPageCounter" class="px-2 py-1 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 tabular-nums transition-colors" title="Current Page / Total Pages">
+              1 / 1
+            </button>
+
+            <!-- Delete Current Page Button -->
+            <button type="button" onclick="showDeletePageConfirmModal()" id="deletePageBtn" class="w-8 h-8 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 disabled:opacity-30 disabled:bg-transparent disabled:text-slate-400 disabled:cursor-not-allowed flex items-center justify-center transition-colors" title="Delete Current Page">
+              <span class="material-symbols-outlined text-[19px]">delete</span>
+            </button>
+
+            <!-- Grid View Button -->
+            <button type="button" id="canvaGridToggleBtn" onclick="toggleCanvaGridView()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors" title="Grid View">
+              <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            </button>
+
+            <!-- Fullscreen / Presentation Mode Button -->
+            <button type="button" id="canvaPresentBtn" onclick="openCanvaPresentation()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors" title="Fullscreen Presentation">
+              <span class="material-symbols-outlined text-[20px]">open_in_full</span>
+            </button>
+          </div>
         </div>
       </main>
+    </div>
+
+    <!-- Canva-style Fullscreen Presentation Overlay (Pure Black, Minimal) -->
+    <div id="canvaPresentationModal" class="canva-print-hide print:hidden fixed inset-0 z-[100] bg-black hidden flex-col select-none">
+      <!-- Floating Exit Button (top-right, clear dark-gray circle with white icon) -->
+      <button type="button" onclick="closeCanvaPresentation()" class="fixed top-4 right-4 z-30 w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 text-white border border-white/25 flex items-center justify-center transition-all cursor-pointer shadow-lg" title="Exit Fullscreen (Esc)">
+        <span class="material-symbols-outlined text-[20px]">close_fullscreen</span>
+      </button>
+
+      <!-- Fullscreen Stage -->
+      <div class="flex-1 relative overflow-hidden flex items-center justify-center bg-black">
+        <!-- Prev Page Arrow -->
+        <button type="button" id="canvaPresPrevBtn" onclick="navigateCanvaPresentation(-1)" class="absolute left-4 z-20 w-11 h-11 rounded-full bg-white/20 hover:bg-white/35 disabled:opacity-0 disabled:pointer-events-none text-white border border-white/25 flex items-center justify-center transition-all shadow-lg" title="Previous Page (←)">
+          <span class="material-symbols-outlined text-[28px]">chevron_left</span>
+        </button>
+
+        <!-- Scrollable Stage for Presentation (edge-to-edge on pure black) -->
+        <div id="canvaPresViewport" class="w-full h-full overflow-auto canva-scrollbar bg-black">
+          <div style="min-width: 100%; min-height: 100%; width: max-content; height: max-content; display: flex; padding: 0; box-sizing: border-box;">
+            <div id="canvaPresStage" class="relative m-auto flex-shrink-0 overflow-hidden bg-white">
+              <!-- Cloned clean page rendered here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Page Arrow -->
+        <button type="button" id="canvaPresNextBtn" onclick="navigateCanvaPresentation(1)" class="absolute right-4 z-20 w-11 h-11 rounded-full bg-white/20 hover:bg-white/35 disabled:opacity-0 disabled:pointer-events-none text-white border border-white/25 flex items-center justify-center transition-all shadow-lg" title="Next Page (→)">
+          <span class="material-symbols-outlined text-[28px]">chevron_right</span>
+        </button>
+
+        <!-- Minimal Floating Bottom Pill -->
+        <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 px-2.5 py-1.5 rounded-full bg-black/80 border border-white/25 backdrop-blur-md flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity shadow-xl">
+          <button type="button" onclick="navigateCanvaPresentation(-1)" id="canvaPresPrevSm" class="w-7 h-7 rounded-full hover:bg-white/15 disabled:opacity-30 text-white flex items-center justify-center transition-colors" title="Previous Page">
+            <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+          </button>
+          <span id="canvaPresCounter" class="text-xs font-bold text-white/90 tabular-nums px-1.5">1 / 1</span>
+          <button type="button" onclick="navigateCanvaPresentation(1)" id="canvaPresNextSm" class="w-7 h-7 rounded-full hover:bg-white/15 disabled:opacity-30 text-white flex items-center justify-center transition-colors" title="Next Page">
+            <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+          </button>
+          <div class="w-px h-4 bg-white/15 mx-0.5"></div>
+          <button type="button" onclick="stepCanvaPresZoom(-15)" class="w-7 h-7 rounded-full hover:bg-white/15 text-white/85 flex items-center justify-center transition-colors" title="Zoom Out">
+            <span class="material-symbols-outlined text-[16px]">remove</span>
+          </button>
+          <button type="button" onclick="resetCanvaPresZoom()" id="canvaPresZoomLabel" class="px-1.5 text-[11px] font-bold text-white/85 hover:text-white tabular-nums" title="Reset Zoom">100%</button>
+          <button type="button" onclick="stepCanvaPresZoom(15)" class="w-7 h-7 rounded-full hover:bg-white/15 text-white/85 flex items-center justify-center transition-colors" title="Zoom In">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+          </button>
+          <div class="w-px h-4 bg-white/15 mx-0.5"></div>
+          <button type="button" onclick="closeCanvaPresentation()" class="w-7 h-7 rounded-full hover:bg-white/15 text-white/85 flex items-center justify-center transition-colors" title="Exit Fullscreen (Esc)">
+            <span class="material-symbols-outlined text-[16px]">close_fullscreen</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <div
@@ -1218,6 +1511,104 @@
         class="bg-white rounded-2xl shadow-2xl w-[400px] p-6 transform scale-95 transition-transform duration-300"
         id="saveModalContent"
       ></div>
+    </div>
+
+    <!-- Export Options Modal (JPG / PNG / PDF / Copy Image) -->
+    <div
+      id="exportMenuModal"
+      onclick="if (event.target === this) closeExportMenuModal()"
+      class="canva-print-hide print:hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center opacity-0 transition-opacity duration-200"
+    >
+      <div
+        id="exportMenuModalContent"
+        class="bg-white rounded-2xl shadow-2xl w-[420px] max-w-[92vw] p-6 transform scale-95 transition-transform duration-200"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-[#e6f4ea] text-[#006d4b] flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">download</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-800 leading-tight">Export File</h3>
+              <p class="text-xs text-slate-500">Choose a format to download or copy</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="closeExportMenuModal()"
+            class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center transition-colors"
+            title="Close"
+          >
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-5">
+          <button
+            type="button"
+            onclick="triggerExportFromMenu('jpg')"
+            class="group p-4 rounded-xl border border-slate-200 hover:border-[#006d4b] hover:bg-[#f0fdf4] text-left transition-all shadow-sm hover:shadow flex flex-col gap-2"
+          >
+            <div class="w-10 h-10 rounded-lg bg-sky-50 text-sky-600 group-hover:bg-[#006d4b] group-hover:text-white flex items-center justify-center transition-colors">
+              <span class="material-symbols-outlined text-[22px]">image</span>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-800 group-hover:text-[#006d4b]">JPG</div>
+              <div class="text-[11px] text-slate-500">Save as .jpg image</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onclick="triggerExportFromMenu('png')"
+            class="group p-4 rounded-xl border border-slate-200 hover:border-[#006d4b] hover:bg-[#f0fdf4] text-left transition-all shadow-sm hover:shadow flex flex-col gap-2"
+          >
+            <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-[#006d4b] group-hover:text-white flex items-center justify-center transition-colors">
+              <span class="material-symbols-outlined text-[22px]">image</span>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-800 group-hover:text-[#006d4b]">PNG</div>
+              <div class="text-[11px] text-slate-500">Save as .png image</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onclick="triggerExportFromMenu('pdf')"
+            class="group p-4 rounded-xl border border-slate-200 hover:border-[#006d4b] hover:bg-[#f0fdf4] text-left transition-all shadow-sm hover:shadow flex flex-col gap-2"
+          >
+            <div class="w-10 h-10 rounded-lg bg-rose-50 text-rose-600 group-hover:bg-[#006d4b] group-hover:text-white flex items-center justify-center transition-colors">
+              <span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-800 group-hover:text-[#006d4b]">PDF</div>
+              <div class="text-[11px] text-slate-500">Save as .pdf document</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onclick="triggerExportFromMenu('copy')"
+            class="group p-4 rounded-xl border border-slate-200 hover:border-[#006d4b] hover:bg-[#f0fdf4] text-left transition-all shadow-sm hover:shadow flex flex-col gap-2"
+          >
+            <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 group-hover:bg-[#006d4b] group-hover:text-white flex items-center justify-center transition-colors">
+              <span class="material-symbols-outlined text-[22px]">content_copy</span>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-800 group-hover:text-[#006d4b]">COPY IMAGE</div>
+              <div class="text-[11px] text-slate-500">Copy to clipboard</div>
+            </div>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="closeExportMenuModal()"
+          class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm rounded-xl transition-colors"
+        >
+          Cancel
+        </button>
+      </div>
     </div>
 
     <div
@@ -1917,12 +2308,43 @@
         }
       };
 
-      function resizePaper() {
+      // =========================================================================
+      // CANVA-STYLE PREVIEW STATE & HELPERS
+      // =========================================================================
+      let canvaZoomMode = "fit"; // "fit" | "manual"
+      let canvaZoomPercent = 100;
+      let canvaStripOpen = true;
+      let canvaGridOpen = false;
+      let canvaGridZoomPercent = 100; // scales grid card size (50% - 160%)
+      let canvaPresentationOpen = false;
+      let canvaPresentationPage = 1;
+      let canvaPresZoomMode = "fit";
+      let canvaPresZoomPercent = 100;
+      let canvaObserverPaused = false;
+      let canvaThumbRefreshTimer = null;
+
+      function getPaperDimensionsForPage(pageNum) {
+        const config = pageConfigs[pageNum] || currentTemplateConfig || TEMPLATE_CONFIGS["buffet"];
+        let pWidth, pHeight;
+        if (selectedPaperSize === "A3") {
+          pWidth = config.orientation === "landscape" ? 1587 : 1123;
+          pHeight = config.orientation === "landscape" ? 1123 : 1587;
+        } else {
+          pWidth = config.orientation === "landscape" ? 1123 : 794;
+          pHeight = config.orientation === "landscape" ? 794 : 1123;
+        }
+        return { pWidth, pHeight, config };
+      }
+
+      function resizePaper(options) {
         const container = document.getElementById("paperContainer");
+        const viewport = document.getElementById("paperScrollViewport") || container;
+        const stage = document.getElementById("paperStage");
         const papers = document.querySelectorAll(".a4-paper");
-        if (!container || papers.length === 0) return;
-        const cWidth = container.clientWidth - 40;
-        const cHeight = container.clientHeight - 40;
+        if (!container || !viewport || papers.length === 0) return;
+
+        const cWidth = Math.max(120, viewport.clientWidth - 56);
+        const cHeight = Math.max(120, viewport.clientHeight - 56);
 
         let style = document.getElementById("dynamicPrintStyle");
         if (!style) {
@@ -1934,22 +2356,37 @@
           style.innerHTML = `@media print { @page { size: ${selectedPaperSize} ${currentTemplateConfig.orientation}; margin: 0; } }`;
         }
 
-        papers.forEach((paper, index) => {
-          const config = pageConfigs[index + 1] || TEMPLATE_CONFIGS["buffet"];
-          let pWidth, pHeight;
-          if (selectedPaperSize === "A3") {
-            pWidth = config.orientation === "landscape" ? 1587 : 1123;
-            pHeight = config.orientation === "landscape" ? 1123 : 1587;
-          } else {
-            pWidth = config.orientation === "landscape" ? 1123 : 794;
-            pHeight = config.orientation === "landscape" ? 794 : 1123;
-          }
+        const preserveCenter = !!(options && options.preserveCenter);
+        let centerRatioX = 0.5;
+        let centerRatioY = 0.5;
+        if (preserveCenter && viewport.scrollWidth > 0 && viewport.scrollHeight > 0) {
+          centerRatioX = (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth;
+          centerRatioY = (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight;
+        }
 
-          const scale = Math.min(cWidth / pWidth, cHeight / pHeight);
-          
+        const activeDims = getPaperDimensionsForPage(currentPage);
+        const fitScale = Math.min(cWidth / activeDims.pWidth, cHeight / activeDims.pHeight);
+
+        let activeScale;
+        if (canvaZoomMode === "fit") {
+          activeScale = Math.max(0.2, Math.min(2.5, fitScale));
+          canvaZoomPercent = Math.max(20, Math.min(250, Math.round(activeScale * 100)));
+        } else {
+          canvaZoomPercent = Math.max(20, Math.min(250, Math.round(canvaZoomPercent)));
+          activeScale = canvaZoomPercent / 100;
+        }
+
+        papers.forEach((paper, index) => {
+          const { pWidth, pHeight, config } = getPaperDimensionsForPage(index + 1);
+          const pageScale =
+            canvaZoomMode === "fit"
+              ? Math.max(0.2, Math.min(2.5, Math.min(cWidth / pWidth, cHeight / pHeight)))
+              : activeScale;
+
           paper.style.width = `${pWidth}px`;
           paper.style.height = `${pHeight}px`;
-          paper.style.transform = `scale(${scale})`;
+          paper.style.transformOrigin = "top left";
+          paper.style.transform = `scale(${pageScale})`;
 
           if (config.orientation === "landscape") {
             paper.classList.add("landscape");
@@ -1959,6 +2396,25 @@
             paper.classList.remove("landscape");
           }
         });
+
+        if (stage) {
+          stage.style.width = `${Math.round(activeDims.pWidth * activeScale)}px`;
+          stage.style.height = `${Math.round(activeDims.pHeight * activeScale)}px`;
+        }
+
+        if (preserveCenter) {
+          viewport.scrollLeft = Math.max(0, centerRatioX * viewport.scrollWidth - viewport.clientWidth / 2);
+          viewport.scrollTop = Math.max(0, centerRatioY * viewport.scrollHeight - viewport.clientHeight / 2);
+        }
+
+        if (typeof syncCanvaZoomUI === "function") syncCanvaZoomUI();
+        if (typeof updateCanvaCustomScrollbars === "function") {
+          updateCanvaCustomScrollbars();
+          requestAnimationFrame(updateCanvaCustomScrollbars);
+        }
+        if (canvaPresentationOpen && typeof updateCanvaPresentationScale === "function") {
+          updateCanvaPresentationScale();
+        }
       }
 
       let currentTemplateConfig = {};
@@ -2540,6 +2996,18 @@
 
         const delBtn = document.getElementById('deletePageBtn');
         if (delBtn) delBtn.disabled = totalPages <= 1;
+
+        const canvaCounter = document.getElementById('canvaPageCounter');
+        if (canvaCounter) canvaCounter.innerText = `${currentPage} / ${totalPages}`;
+
+        const tplBadge = document.getElementById('canvaTemplateBadge');
+        if (tplBadge && currentTemplateConfig && currentTemplateConfig.name) {
+          tplBadge.innerText = currentTemplateConfig.name;
+        }
+
+        if (typeof scheduleCanvaThumbnailsRefresh === 'function') {
+          scheduleCanvaThumbnailsRefresh(true);
+        }
       }
 
       async function changePage(newPage) {
@@ -2599,6 +3067,7 @@
           });
 
           updatePaginationUI();
+          resizePaper();
         }
         
         renderSlotControls(currentTemplateConfig.slots_count);
@@ -3849,10 +4318,12 @@
       }
 
       async function capturePaper(paperEl) {
+        canvaObserverPaused = true;
         document.body.style.cursor = "wait";
         const paper = paperEl || document.querySelector(".a4-paper.active-page");
         if (!paper) {
           document.body.style.cursor = "default";
+          canvaObserverPaused = false;
           return null;
         }
         document
@@ -3901,10 +4372,40 @@
         }
 
         document.body.style.cursor = "default";
+        canvaObserverPaused = false;
         return canvas;
       }
 
       let pendingExportType = "";
+
+      function showExportMenuModal() {
+        const modal = document.getElementById("exportMenuModal");
+        const content = document.getElementById("exportMenuModalContent");
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          modal.classList.remove("opacity-0");
+          if (content) content.classList.remove("scale-95");
+        });
+      }
+
+      function closeExportMenuModal() {
+        const modal = document.getElementById("exportMenuModal");
+        const content = document.getElementById("exportMenuModalContent");
+        if (!modal || modal.classList.contains("hidden")) return;
+        modal.classList.add("opacity-0");
+        if (content) content.classList.add("scale-95");
+        setTimeout(() => {
+          modal.classList.add("hidden");
+        }, 200);
+      }
+
+      function triggerExportFromMenu(type) {
+        closeExportMenuModal();
+        setTimeout(() => {
+          exportFile(type);
+        }, 120);
+      }
 
       function showExportImageModal() {
         const totalPages = document.querySelectorAll(".a4-paper").length;
@@ -5671,6 +6172,870 @@
               localStorage.setItem('lockedTags', JSON.stringify(lockedTags));
           }
       });
+      // =========================================================================
+      // CANVA-STYLE PREVIEW CONTROLLER (Zoom, Scrollbars, Filmstrip, Grid, Fullscreen)
+      // =========================================================================
+
+      function syncCanvaZoomUI() {
+        const slider = document.getElementById("canvaZoomSlider");
+        const label = document.getElementById("canvaZoomLabel");
+        const fitBtn = document.getElementById("canvaFitBtn");
+
+        if (canvaGridOpen) {
+          if (slider) {
+            slider.min = 50;
+            slider.max = 160;
+            slider.value = canvaGridZoomPercent;
+            const pct = ((canvaGridZoomPercent - 50) / (160 - 50)) * 100;
+            slider.style.setProperty("--slider-pct", `${Math.max(0, Math.min(100, pct))}%`);
+          }
+          if (label) label.innerText = `${canvaGridZoomPercent}%`;
+          if (fitBtn) {
+            fitBtn.classList.remove("bg-[#e6f4ea]", "text-[#006d4b]");
+            fitBtn.classList.add("text-slate-600");
+          }
+          return;
+        }
+
+        if (slider) {
+          slider.min = 20;
+          slider.max = 250;
+          slider.value = canvaZoomPercent;
+          const pct = ((canvaZoomPercent - 20) / (250 - 20)) * 100;
+          slider.style.setProperty("--slider-pct", `${Math.max(0, Math.min(100, pct))}%`);
+        }
+        if (label) label.innerText = `${canvaZoomPercent}%`;
+
+        if (fitBtn) {
+          if (canvaZoomMode === "fit") {
+            fitBtn.classList.add("bg-[#e6f4ea]", "text-[#006d4b]");
+            fitBtn.classList.remove("text-slate-600");
+          } else {
+            fitBtn.classList.remove("bg-[#e6f4ea]", "text-[#006d4b]");
+            fitBtn.classList.add("text-slate-600");
+          }
+        }
+      }
+
+      function onCanvaZoomSliderInput(rawVal) {
+        const val = parseInt(rawVal, 10);
+        if (isNaN(val)) return;
+        if (canvaGridOpen) {
+          canvaGridZoomPercent = Math.max(50, Math.min(160, val));
+          syncCanvaZoomUI();
+          renderCanvaGridView();
+          return;
+        }
+        canvaZoomMode = "manual";
+        canvaZoomPercent = Math.max(20, Math.min(250, val));
+        resizePaper({ preserveCenter: true });
+      }
+
+      function stepCanvaZoom(delta) {
+        if (canvaGridOpen) {
+          onCanvaZoomSliderInput(canvaGridZoomPercent + delta);
+          return;
+        }
+        const next = Math.max(20, Math.min(250, Math.round((canvaZoomPercent + delta) / 5) * 5));
+        canvaZoomMode = "manual";
+        canvaZoomPercent = next;
+        resizePaper({ preserveCenter: true });
+      }
+
+      function setCanvaZoomPercent(pct) {
+        if (canvaGridOpen) {
+          toggleCanvaGridView(false);
+        }
+        canvaZoomMode = "manual";
+        canvaZoomPercent = Math.max(20, Math.min(250, Math.round(pct)));
+        resizePaper({ preserveCenter: true });
+      }
+
+      function setCanvaZoomFit() {
+        if (canvaGridOpen) {
+          canvaGridZoomPercent = 100;
+          syncCanvaZoomUI();
+          renderCanvaGridView();
+          return;
+        }
+        canvaZoomMode = "fit";
+        resizePaper();
+        const viewport = document.getElementById("paperScrollViewport");
+        if (viewport) {
+          viewport.scrollLeft = 0;
+          viewport.scrollTop = 0;
+        }
+      }
+
+      function toggleCanvaZoomMenu(event) {
+        if (event) event.stopPropagation();
+        const menu = document.getElementById("canvaZoomMenu");
+        if (!menu) return;
+        menu.classList.toggle("hidden");
+      }
+
+      function closeCanvaZoomMenu() {
+        const menu = document.getElementById("canvaZoomMenu");
+        if (menu) menu.classList.add("hidden");
+      }
+
+      function toggleCanvaPageStrip(forceState) {
+        canvaStripOpen = typeof forceState === "boolean" ? forceState : !canvaStripOpen;
+        const strip = document.getElementById("canvaPageStrip");
+        const btn = document.getElementById("canvaPagesToggleBtn");
+
+        if (strip) {
+          if (canvaStripOpen) {
+            strip.classList.remove("hidden");
+            renderCanvaPageStrip();
+          } else {
+            strip.classList.add("hidden");
+          }
+        }
+        if (btn) {
+          if (canvaStripOpen) {
+            btn.classList.add("bg-slate-200/90", "text-slate-900");
+            btn.classList.remove("bg-transparent", "text-slate-600");
+          } else {
+            btn.classList.remove("bg-slate-200/90", "text-slate-900");
+            btn.classList.add("bg-transparent", "text-slate-600");
+          }
+        }
+        setTimeout(() => resizePaper(), 30);
+      }
+
+      function toggleCanvaGridView(forceState) {
+        canvaGridOpen = typeof forceState === "boolean" ? forceState : !canvaGridOpen;
+        const gridEl = document.getElementById("canvaGridView");
+        const gridBtn = document.getElementById("canvaGridToggleBtn");
+
+        if (gridEl) {
+          if (canvaGridOpen) {
+            gridEl.classList.remove("hidden");
+            renderCanvaGridView();
+          } else {
+            gridEl.classList.add("hidden");
+          }
+        }
+        if (gridBtn) {
+          if (canvaGridOpen) {
+            gridBtn.classList.add("bg-[#e6f4ea]", "text-[#006d4b]");
+            gridBtn.classList.remove("text-slate-700");
+          } else {
+            gridBtn.classList.remove("bg-[#e6f4ea]", "text-[#006d4b]");
+            gridBtn.classList.add("text-slate-700");
+          }
+        }
+        syncCanvaZoomUI();
+        if (!canvaGridOpen) {
+          setTimeout(() => resizePaper(), 30);
+        }
+      }
+
+      async function selectPageFromGrid(pageNum) {
+        await changePage(pageNum);
+        toggleCanvaGridView(false);
+      }
+
+      async function addNewPageFromCanva(keepGridOpen) {
+        addNewPage();
+        if (keepGridOpen && canvaGridOpen) {
+          setTimeout(() => {
+            renderCanvaGridView();
+          }, 120);
+        }
+      }
+
+      async function deleteSpecificPageFromCanva(event, pageNum) {
+        if (event) event.stopPropagation();
+        if (totalPages <= 1) return;
+        if (pageNum !== currentPage) {
+          await changePage(pageNum);
+        }
+        showDeletePageConfirmModal();
+      }
+
+      function createSanitizedPaperClone(paperEl, pageNum, scale) {
+        const { pWidth, pHeight } = getPaperDimensionsForPage(pageNum);
+        const clonePaper = document.createElement("div");
+        clonePaper.className = "canva-clone-paper";
+        clonePaper.style.width = `${pWidth}px`;
+        clonePaper.style.height = `${pHeight}px`;
+        clonePaper.style.transform = `scale(${scale})`;
+        clonePaper.style.transformOrigin = "top left";
+
+        if (paperEl) {
+          clonePaper.innerHTML = paperEl.innerHTML;
+          clonePaper.querySelectorAll(".hidden-on-export").forEach((el) => el.remove());
+          clonePaper.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+          clonePaper.querySelectorAll("[onclick]").forEach((el) => el.removeAttribute("onclick"));
+          clonePaper.querySelectorAll(".slot").forEach((el) => {
+            el.classList.remove("slot", "active", "cursor-pointer");
+            el.classList.add("canva-clone-slot");
+          });
+        }
+        return clonePaper;
+      }
+
+      function renderCanvaPageStrip() {
+        const stripList = document.getElementById("canvaStripList");
+        if (!stripList || !canvaStripOpen) return;
+
+        const papers = document.querySelectorAll(".a4-paper");
+        const count = Math.max(totalPages, papers.length, 1);
+        const THUMB_HEIGHT = 60;
+
+        stripList.innerHTML = "";
+
+        for (let p = 1; p <= count; p++) {
+          const paperEl = document.getElementById(`paper-page-${p}`) || papers[p - 1];
+          const { pWidth, pHeight } = getPaperDimensionsForPage(p);
+          const scale = THUMB_HEIGHT / pHeight;
+          const thumbWidth = Math.max(42, Math.round(pWidth * scale));
+          const isActive = p === currentPage;
+
+          const item = document.createElement("div");
+          item.className = `group relative flex-shrink-0 rounded-lg bg-white overflow-hidden cursor-pointer transition-all duration-150 ${
+            isActive
+              ? "border-2 border-[#006d4b] ring-2 ring-[#006d4b]/20 shadow-md"
+              : "border border-slate-300 hover:border-slate-400 shadow-sm hover:shadow"
+          }`;
+          item.style.width = `${thumbWidth}px`;
+          item.style.height = `${THUMB_HEIGHT}px`;
+          item.title = `Page ${p}`;
+          item.dataset.stripPage = String(p);
+          item.onclick = async () => {
+            await changePage(p);
+            if (canvaGridOpen) toggleCanvaGridView(false);
+          };
+
+          const previewBox = document.createElement("div");
+          previewBox.className = "w-full h-full overflow-hidden pointer-events-none bg-white";
+          previewBox.appendChild(createSanitizedPaperClone(paperEl, p, scale));
+          item.appendChild(previewBox);
+
+          // Page number badge (bottom-left like Canva)
+          const numBadge = document.createElement("span");
+          numBadge.className = `absolute bottom-1 left-1 px-1.5 py-0.5 rounded text-[10px] font-bold leading-none shadow-sm pointer-events-none ${
+            isActive
+              ? "bg-[#006d4b] text-white"
+              : "bg-slate-800/75 text-white"
+          }`;
+          numBadge.innerText = String(p);
+          item.appendChild(numBadge);
+
+          // Quick delete button on hover (only when > 1 page)
+          if (count > 1) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.title = `Delete Page ${p}`;
+            delBtn.className = "absolute top-1 right-1 w-4 h-4 rounded-full bg-slate-900/70 hover:bg-red-600 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center";
+            delBtn.innerHTML = `<span class="material-symbols-outlined text-[12px]">close</span>`;
+            delBtn.onclick = (e) => deleteSpecificPageFromCanva(e, p);
+            item.appendChild(delBtn);
+          }
+
+          stripList.appendChild(item);
+        }
+
+        // Canva-style "+" Add Page tile right beside thumbnails
+        const addTile = document.createElement("button");
+        addTile.type = "button";
+        addTile.title = "Add Page";
+        addTile.className = "flex-shrink-0 w-16 rounded-lg bg-slate-200/80 hover:bg-slate-200 border border-slate-300/80 hover:border-[#006d4b]/50 text-slate-700 hover:text-[#006d4b] flex flex-col items-center justify-center gap-0.5 transition-all cursor-pointer";
+        addTile.style.height = `${THUMB_HEIGHT}px`;
+        addTile.innerHTML = `<span class="material-symbols-outlined text-[22px] font-bold">add</span>`;
+        addTile.onclick = () => addNewPage();
+        stripList.appendChild(addTile);
+
+        // Keep active thumbnail visible
+        const activeThumb = stripList.querySelector(`[data-strip-page="${currentPage}"]`);
+        if (activeThumb) {
+          activeThumb.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+        }
+      }
+
+      function renderCanvaGridView() {
+        const container = document.getElementById("canvaGridContainer");
+        const totalBadge = document.getElementById("canvaGridTotalBadge");
+        if (!container || !canvaGridOpen) return;
+
+        const papers = document.querySelectorAll(".a4-paper");
+        const count = Math.max(totalPages, papers.length, 1);
+        if (totalBadge) totalBadge.innerText = `${count} ${count === 1 ? "Page" : "Pages"}`;
+
+        const cardWidth = Math.round(240 * (canvaGridZoomPercent / 100));
+        container.style.gridTemplateColumns = `repeat(auto-fill, minmax(${cardWidth}px, 1fr))`;
+        container.innerHTML = "";
+
+        for (let p = 1; p <= count; p++) {
+          const paperEl = document.getElementById(`paper-page-${p}`) || papers[p - 1];
+          const { pWidth, pHeight, config } = getPaperDimensionsForPage(p);
+          const isActive = p === currentPage;
+
+          const card = document.createElement("div");
+          card.className = `group relative bg-white rounded-xl overflow-hidden cursor-pointer transition-all duration-150 flex flex-col ${
+            isActive
+              ? "ring-2 ring-[#006d4b] shadow-lg"
+              : "border border-slate-200 hover:border-[#006d4b]/60 shadow-sm hover:shadow-md"
+          }`;
+          card.onclick = () => selectPageFromGrid(p);
+
+          // Preview Frame (maintains exact aspect ratio)
+          const previewWrap = document.createElement("div");
+          previewWrap.className = "relative w-full bg-slate-100 flex items-center justify-center p-3 overflow-hidden";
+          const frameBoxHeight = Math.round(cardWidth * 0.78);
+          previewWrap.style.height = `${frameBoxHeight}px`;
+
+          const maxW = cardWidth - 24;
+          const maxH = frameBoxHeight - 24;
+          const scale = Math.min(maxW / pWidth, maxH / pHeight);
+          const scaledW = Math.round(pWidth * scale);
+          const scaledH = Math.round(pHeight * scale);
+
+          const paperFrame = document.createElement("div");
+          paperFrame.className = "relative bg-white shadow-sm overflow-hidden flex-shrink-0 rounded-[2px]";
+          paperFrame.style.width = `${scaledW}px`;
+          paperFrame.style.height = `${scaledH}px`;
+          paperFrame.appendChild(createSanitizedPaperClone(paperEl, p, scale));
+          previewWrap.appendChild(paperFrame);
+
+          // Active editing badge
+          if (isActive) {
+            const activePill = document.createElement("span");
+            activePill.className = "absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#006d4b] text-white text-[10px] font-bold shadow-sm";
+            activePill.innerText = "Active";
+            previewWrap.appendChild(activePill);
+          }
+
+          // Hover quick action buttons (Present & Delete)
+          const actions = document.createElement("div");
+          actions.className = "absolute top-2 right-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity";
+
+          const presBtn = document.createElement("button");
+          presBtn.type = "button";
+          presBtn.title = `Fullscreen Page ${p}`;
+          presBtn.className = "w-7 h-7 rounded-lg bg-slate-900/75 hover:bg-[#006d4b] text-white flex items-center justify-center shadow transition-colors";
+          presBtn.innerHTML = `<span class="material-symbols-outlined text-[16px]">open_in_full</span>`;
+          presBtn.onclick = (e) => {
+            e.stopPropagation();
+            openCanvaPresentation(p);
+          };
+          actions.appendChild(presBtn);
+
+          if (count > 1) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.title = `Delete Page ${p}`;
+            delBtn.className = "w-7 h-7 rounded-lg bg-slate-900/75 hover:bg-red-600 text-white flex items-center justify-center shadow transition-colors";
+            delBtn.innerHTML = `<span class="material-symbols-outlined text-[16px]">delete</span>`;
+            delBtn.onclick = (e) => deleteSpecificPageFromCanva(e, p);
+            actions.appendChild(delBtn);
+          }
+          previewWrap.appendChild(actions);
+          card.appendChild(previewWrap);
+
+          // Card Footer
+          const footer = document.createElement("div");
+          footer.className = "px-3 py-2.5 bg-white border-t border-slate-100 flex items-center justify-between gap-2";
+          footer.innerHTML = `
+            <span class="text-xs font-bold ${isActive ? "text-[#006d4b]" : "text-slate-700"}">Page ${p}</span>
+            <span class="text-[11px] text-slate-400 truncate">${config && config.name ? config.name : ""}</span>
+          `;
+          card.appendChild(footer);
+
+          container.appendChild(card);
+        }
+
+        // Add Page card at end of grid
+        const addCard = document.createElement("button");
+        addCard.type = "button";
+        addCard.className = "rounded-xl border-2 border-dashed border-slate-300 hover:border-[#006d4b] bg-white/60 hover:bg-[#f0fdf4] text-slate-500 hover:text-[#006d4b] flex flex-col items-center justify-center gap-2 transition-all cursor-pointer";
+        addCard.style.height = `${Math.round(cardWidth * 0.78) + 41}px`;
+        addCard.innerHTML = `
+          <div class="w-11 h-11 rounded-full bg-slate-200/80 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[26px]">add</span>
+          </div>
+          <span class="text-xs font-bold">Add Page</span>
+        `;
+        addCard.onclick = () => addNewPageFromCanva(true);
+        container.appendChild(addCard);
+      }
+
+      function scheduleCanvaThumbnailsRefresh(immediate) {
+        if (canvaObserverPaused) return;
+        if (canvaThumbRefreshTimer) {
+          clearTimeout(canvaThumbRefreshTimer);
+          canvaThumbRefreshTimer = null;
+        }
+        const run = () => {
+          if (canvaObserverPaused) return;
+          if (canvaStripOpen) renderCanvaPageStrip();
+          if (canvaGridOpen) renderCanvaGridView();
+          if (canvaPresentationOpen) renderCanvaPresentation();
+        };
+        if (immediate) {
+          requestAnimationFrame(run);
+        } else {
+          canvaThumbRefreshTimer = setTimeout(run, 160);
+        }
+      }
+
+      // =========================================================================
+      // FULLSCREEN PRESENTATION MODE
+      // =========================================================================
+
+      function openCanvaPresentation(startPage) {
+        const modal = document.getElementById("canvaPresentationModal");
+        if (!modal) return;
+
+        canvaPresentationOpen = true;
+        canvaPresentationPage = Math.max(1, Math.min(totalPages, startPage || currentPage));
+        canvaPresZoomMode = "fit";
+        canvaPresZoomPercent = 100;
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        // Request native browser fullscreen if available (graceful fallback if blocked)
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+
+        requestAnimationFrame(() => {
+          renderCanvaPresentation();
+        });
+      }
+
+      function closeCanvaPresentation() {
+        const modal = document.getElementById("canvaPresentationModal");
+        canvaPresentationOpen = false;
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      function navigateCanvaPresentation(delta) {
+        if (!canvaPresentationOpen) return;
+        const next = canvaPresentationPage + delta;
+        if (next < 1 || next > totalPages) return;
+        canvaPresentationPage = next;
+        canvaPresZoomMode = "fit";
+        renderCanvaPresentation();
+      }
+
+      function goToCanvaPresentationPage(pageNum) {
+        if (!canvaPresentationOpen) return;
+        if (pageNum < 1 || pageNum > totalPages) return;
+        canvaPresentationPage = pageNum;
+        canvaPresZoomMode = "fit";
+        renderCanvaPresentation();
+      }
+
+      function stepCanvaPresZoom(delta) {
+        if (!canvaPresentationOpen) return;
+        canvaPresZoomMode = "manual";
+        canvaPresZoomPercent = Math.max(25, Math.min(250, Math.round((canvaPresZoomPercent + delta) / 5) * 5));
+        updateCanvaPresentationScale();
+      }
+
+      function resetCanvaPresZoom() {
+        if (!canvaPresentationOpen) return;
+        canvaPresZoomMode = "fit";
+        updateCanvaPresentationScale();
+      }
+
+      function updateCanvaPresentationScale() {
+        const viewport = document.getElementById("canvaPresViewport");
+        const stage = document.getElementById("canvaPresStage");
+        const zoomLabel = document.getElementById("canvaPresZoomLabel");
+        if (!viewport || !stage) return;
+
+        const { pWidth, pHeight } = getPaperDimensionsForPage(canvaPresentationPage);
+        const availW = Math.max(200, viewport.clientWidth);
+        const availH = Math.max(200, viewport.clientHeight);
+        const fitScale = Math.min(availW / pWidth, availH / pHeight);
+
+        let scale;
+        if (canvaPresZoomMode === "fit") {
+          scale = Math.max(0.25, Math.min(3.0, fitScale));
+          canvaPresZoomPercent = Math.round(scale * 100);
+          if (zoomLabel) zoomLabel.innerText = `${canvaPresZoomPercent}%`;
+        } else {
+          scale = Math.max(0.25, Math.min(3.0, canvaPresZoomPercent / 100));
+          if (zoomLabel) zoomLabel.innerText = `${canvaPresZoomPercent}%`;
+        }
+
+        stage.style.width = `${Math.round(pWidth * scale)}px`;
+        stage.style.height = `${Math.round(pHeight * scale)}px`;
+        const clone = stage.querySelector(".canva-clone-paper");
+        if (clone) {
+          clone.style.transform = `scale(${scale})`;
+        }
+      }
+
+      function renderCanvaPresentation() {
+        if (!canvaPresentationOpen) return;
+        const stage = document.getElementById("canvaPresStage");
+        const counterEl = document.getElementById("canvaPresCounter");
+        const prevBtn = document.getElementById("canvaPresPrevBtn");
+        const nextBtn = document.getElementById("canvaPresNextBtn");
+        const prevSm = document.getElementById("canvaPresPrevSm");
+        const nextSm = document.getElementById("canvaPresNextSm");
+        if (!stage) return;
+
+        const papers = document.querySelectorAll(".a4-paper");
+        const total = Math.max(totalPages, papers.length, 1);
+        if (canvaPresentationPage > total) canvaPresentationPage = total;
+
+        const paperEl = document.getElementById(`paper-page-${canvaPresentationPage}`) || papers[canvaPresentationPage - 1];
+        if (counterEl) counterEl.innerText = `${canvaPresentationPage} / ${total}`;
+
+        if (prevBtn) prevBtn.disabled = canvaPresentationPage <= 1;
+        if (nextBtn) nextBtn.disabled = canvaPresentationPage >= total;
+        if (prevSm) prevSm.disabled = canvaPresentationPage <= 1;
+        if (nextSm) nextSm.disabled = canvaPresentationPage >= total;
+
+        stage.innerHTML = "";
+        stage.appendChild(createSanitizedPaperClone(paperEl, canvaPresentationPage, 1));
+        updateCanvaPresentationScale();
+      }
+
+      // =========================================================================
+      // INITIALIZE INTERACTIONS (Wheel Zoom, Space-Pan, Keyboard, Observers)
+      // =========================================================================
+
+      (function initCanvaPreviewUI() {
+        // Close zoom popover when clicking outside
+        document.addEventListener("click", (e) => {
+          const menu = document.getElementById("canvaZoomMenu");
+          const btn = document.getElementById("canvaZoomMenuBtn");
+          if (menu && !menu.classList.contains("hidden") && !menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+            closeCanvaZoomMenu();
+          }
+        });
+
+        // Keyboard shortcuts for Presentation & Grid & Spacebar Panning
+        let isSpacePanReady = false;
+        let isDraggingPan = false;
+        let panStartX = 0;
+        let panStartY = 0;
+        let panScrollLeft = 0;
+        let panScrollTop = 0;
+
+        const isTypingTarget = (el) => {
+          if (!el) return false;
+          const tag = el.tagName;
+          return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
+        };
+
+        document.addEventListener("keydown", (e) => {
+          if (canvaPresentationOpen) {
+            if (e.key === "Escape") {
+              e.preventDefault();
+              closeCanvaPresentation();
+            } else if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+              e.preventDefault();
+              navigateCanvaPresentation(1);
+            } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+              e.preventDefault();
+              navigateCanvaPresentation(-1);
+            } else if (e.key === "+" || e.key === "=") {
+              e.preventDefault();
+              stepCanvaPresZoom(15);
+            } else if (e.key === "-") {
+              e.preventDefault();
+              stepCanvaPresZoom(-15);
+            } else if (e.key === "0") {
+              e.preventDefault();
+              resetCanvaPresZoom();
+            }
+            return;
+          }
+
+          if (canvaGridOpen && e.key === "Escape") {
+            e.preventDefault();
+            toggleCanvaGridView(false);
+            return;
+          }
+
+          const exportMenuModalEl = document.getElementById("exportMenuModal");
+          if (exportMenuModalEl && !exportMenuModalEl.classList.contains("hidden") && e.key === "Escape") {
+            e.preventDefault();
+            closeExportMenuModal();
+            return;
+          }
+
+          if (e.code === "Space" && !isTypingTarget(document.activeElement) && !isSpacePanReady) {
+            const vp = document.getElementById("paperScrollViewport");
+            if (vp && (vp.scrollWidth > vp.clientWidth || vp.scrollHeight > vp.clientHeight)) {
+              e.preventDefault();
+              isSpacePanReady = true;
+              vp.classList.add("canva-pan-ready");
+            }
+          }
+        });
+
+        document.addEventListener("keyup", (e) => {
+          if (e.code === "Space" && isSpacePanReady) {
+            isSpacePanReady = false;
+            isDraggingPan = false;
+            const vp = document.getElementById("paperScrollViewport");
+            if (vp) vp.classList.remove("canva-pan-ready", "canva-panning");
+          }
+        });
+
+        // Exit Presentation Mode cleanly if user exits native browser fullscreen via Esc
+        document.addEventListener("fullscreenchange", () => {
+          if (!document.fullscreenElement && canvaPresentationOpen) {
+            const modal = document.getElementById("canvaPresentationModal");
+            if (modal && !modal.classList.contains("hidden")) {
+              // Keep presentation usable or close smoothly when browser exits fullscreen
+              closeCanvaPresentation();
+            }
+          }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+          const vp = document.getElementById("paperScrollViewport");
+          const paperContainer = document.getElementById("paperContainer");
+          const presVp = document.getElementById("canvaPresViewport");
+
+          // Ctrl/Cmd + Wheel (and Trackpad Pinch) smooth zoom on Preview Viewport
+          if (vp) {
+            vp.addEventListener(
+              "wheel",
+              (e) => {
+                if (e.ctrlKey || e.metaKey) {
+                  e.preventDefault();
+                  const delta = e.deltaY < 0 ? 8 : -8;
+                  canvaZoomMode = "manual";
+                  canvaZoomPercent = Math.max(20, Math.min(250, canvaZoomPercent + delta));
+                  resizePaper({ preserveCenter: true });
+                }
+              },
+              { passive: false }
+            );
+
+            // Space+Drag or Middle-Click Drag panning
+            vp.addEventListener("mousedown", (e) => {
+              if (isSpacePanReady || e.button === 1) {
+                e.preventDefault();
+                isDraggingPan = true;
+                panStartX = e.clientX;
+                panStartY = e.clientY;
+                panScrollLeft = vp.scrollLeft;
+                panScrollTop = vp.scrollTop;
+                vp.classList.add("canva-panning");
+              }
+            });
+
+            window.addEventListener("mousemove", (e) => {
+              if (!isDraggingPan) return;
+              vp.scrollLeft = panScrollLeft - (e.clientX - panStartX);
+              vp.scrollTop = panScrollTop - (e.clientY - panStartY);
+            });
+
+            window.addEventListener("mouseup", () => {
+              if (!isDraggingPan) return;
+              isDraggingPan = false;
+              vp.classList.remove("canva-panning");
+            });
+
+            // Auto-refit when viewport resizes (e.g., toggling strip or resizing window)
+            if (typeof ResizeObserver !== "undefined") {
+              const ro = new ResizeObserver(() => {
+                if (canvaZoomMode === "fit") {
+                  resizePaper();
+                } else if (typeof updateCanvaCustomScrollbars === "function") {
+                  updateCanvaCustomScrollbars();
+                }
+              });
+              ro.observe(vp);
+            }
+
+            // Persistent Canva Horizontal & Vertical Custom Scrollbars
+            const hTrack = document.getElementById("canvaHScrollTrack");
+            const hThumb = document.getElementById("canvaHScrollThumb");
+            const vTrack = document.getElementById("canvaVScrollTrack");
+            const vThumb = document.getElementById("canvaVScrollThumb");
+
+            let scrollRaf = null;
+            window.updateCanvaCustomScrollbars = function () {
+              const maxScrollX = vp.scrollWidth - vp.clientWidth;
+              const maxScrollY = vp.scrollHeight - vp.clientHeight;
+              const showH = maxScrollX > 2;
+              const showV = maxScrollY > 2;
+
+              if (hTrack && hThumb) {
+                if (showH) {
+                  hTrack.classList.remove("hidden");
+                  hTrack.style.right = showV ? "22px" : "12px";
+                  const trackW = hTrack.clientWidth || Math.max(80, vp.clientWidth - (showV ? 34 : 24));
+                  const thumbW = Math.max(44, Math.round((vp.clientWidth / vp.scrollWidth) * trackW));
+                  const maxLeft = Math.max(0, trackW - thumbW);
+                  const left = maxScrollX > 0 ? Math.round((vp.scrollLeft / maxScrollX) * maxLeft) : 0;
+                  hThumb.style.width = `${thumbW}px`;
+                  hThumb.style.left = `${left}px`;
+                } else {
+                  hTrack.classList.add("hidden");
+                }
+              }
+
+              if (vTrack && vThumb) {
+                if (showV) {
+                  vTrack.classList.remove("hidden");
+                  vTrack.style.bottom = showH ? "22px" : "12px";
+                  const trackH = vTrack.clientHeight || Math.max(80, vp.clientHeight - (showH ? 34 : 24));
+                  const thumbH = Math.max(44, Math.round((vp.clientHeight / vp.scrollHeight) * trackH));
+                  const maxTop = Math.max(0, trackH - thumbH);
+                  const top = maxScrollY > 0 ? Math.round((vp.scrollTop / maxScrollY) * maxTop) : 0;
+                  vThumb.style.height = `${thumbH}px`;
+                  vThumb.style.top = `${top}px`;
+                } else {
+                  vTrack.classList.add("hidden");
+                }
+              }
+            };
+
+            vp.addEventListener("scroll", () => {
+              if (scrollRaf) return;
+              scrollRaf = requestAnimationFrame(() => {
+                scrollRaf = null;
+                window.updateCanvaCustomScrollbars();
+              });
+            });
+
+            // Drag & Track-Click for Horizontal Scrollbar
+            if (hTrack && hThumb) {
+              let dragH = false;
+              let startX = 0;
+              let startScrollLeft = 0;
+
+              hThumb.addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dragH = true;
+                startX = e.clientX;
+                startScrollLeft = vp.scrollLeft;
+                hThumb.classList.add("dragging");
+              });
+
+              hTrack.addEventListener("mousedown", (e) => {
+                if (e.target === hThumb) return;
+                const rect = hTrack.getBoundingClientRect();
+                const thumbW = hThumb.offsetWidth;
+                const maxTrackMove = Math.max(1, rect.width - thumbW);
+                const clickPos = Math.max(0, Math.min(maxTrackMove, e.clientX - rect.left - thumbW / 2));
+                const maxScrollX = vp.scrollWidth - vp.clientWidth;
+                vp.scrollLeft = (clickPos / maxTrackMove) * maxScrollX;
+              });
+
+              window.addEventListener("mousemove", (e) => {
+                if (!dragH) return;
+                const trackW = hTrack.clientWidth;
+                const thumbW = hThumb.offsetWidth;
+                const maxTrackMove = Math.max(1, trackW - thumbW);
+                const maxScrollX = vp.scrollWidth - vp.clientWidth;
+                const dx = e.clientX - startX;
+                vp.scrollLeft = startScrollLeft + (dx / maxTrackMove) * maxScrollX;
+              });
+
+              window.addEventListener("mouseup", () => {
+                if (!dragH) return;
+                dragH = false;
+                hThumb.classList.remove("dragging");
+              });
+            }
+
+            // Drag & Track-Click for Vertical Scrollbar
+            if (vTrack && vThumb) {
+              let dragV = false;
+              let startY = 0;
+              let startScrollTop = 0;
+
+              vThumb.addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dragV = true;
+                startY = e.clientY;
+                startScrollTop = vp.scrollTop;
+                vThumb.classList.add("dragging");
+              });
+
+              vTrack.addEventListener("mousedown", (e) => {
+                if (e.target === vThumb) return;
+                const rect = vTrack.getBoundingClientRect();
+                const thumbH = vThumb.offsetHeight;
+                const maxTrackMove = Math.max(1, rect.height - thumbH);
+                const clickPos = Math.max(0, Math.min(maxTrackMove, e.clientY - rect.top - thumbH / 2));
+                const maxScrollY = vp.scrollHeight - vp.clientHeight;
+                vp.scrollTop = (clickPos / maxTrackMove) * maxScrollY;
+              });
+
+              window.addEventListener("mousemove", (e) => {
+                if (!dragV) return;
+                const trackH = vTrack.clientHeight;
+                const thumbH = vThumb.offsetHeight;
+                const maxTrackMove = Math.max(1, trackH - thumbH);
+                const maxScrollY = vp.scrollHeight - vp.clientHeight;
+                const dy = e.clientY - startY;
+                vp.scrollTop = startScrollTop + (dy / maxTrackMove) * maxScrollY;
+              });
+
+              window.addEventListener("mouseup", () => {
+                if (!dragV) return;
+                dragV = false;
+                vThumb.classList.remove("dragging");
+              });
+            }
+          }
+
+          if (presVp) {
+            presVp.addEventListener(
+              "wheel",
+              (e) => {
+                if (e.ctrlKey || e.metaKey) {
+                  e.preventDefault();
+                  stepCanvaPresZoom(e.deltaY < 0 ? 10 : -10);
+                }
+              },
+              { passive: false }
+            );
+          }
+
+          // Live MutationObserver on #paperContainer to keep page strip & grid thumbnails synced
+          if (paperContainer && typeof MutationObserver !== "undefined") {
+            const mo = new MutationObserver((mutations) => {
+              const hasContentChange = mutations.some((m) => {
+                if (
+                  m.type === "attributes" &&
+                  m.attributeName === "style" &&
+                  m.target &&
+                  m.target.classList &&
+                  m.target.classList.contains("a4-paper")
+                ) {
+                  return false;
+                }
+                return true;
+              });
+              if (hasContentChange) {
+                scheduleCanvaThumbnailsRefresh(false);
+              }
+            });
+            mo.observe(paperContainer, {
+              childList: true,
+              subtree: true,
+              attributes: true,
+              characterData: true,
+            });
+          }
+        });
+      })();
     </script>
   </body>
 </html>
